@@ -1,56 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sameersoni — Sameer Soni | Software Developer</title>
+  <meta name="description" content="Personal website and portfolio of Sameer Soni — a software developer building products, exploring technology, and sharing ideas.">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://sameersoni.cv/">
+  <link rel="stylesheet" href="/style.css">
 
-    <title>Sameersoni | Sameer Soni</title>
-
-    <meta name="description" content="Personal website of Sameer Soni - Developer, builder, and lifelong learner.">
-
-    <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sameersoni">
+  <meta property="og:title" content="Sameersoni — Sameer Soni | Software Developer">
+  <meta property="og:description" content="Software developer building products, exploring technology, and sharing ideas.">
+  <meta property="og:url" content="https://sameersoni.cv/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sameersoni — Sameer Soni | Software Developer">
+  <meta name="twitter:description" content="Software developer building products, exploring technology, and sharing ideas.">
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about.html">About</a>
-        <a href="/projects.html">Projects</a>
-        <a href="/contact.html">Contact</a>
-    </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span>Sameersoni</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="/" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="/about.html">About</a></li>
+          <li><a class="nav-link" href="/projects.html">Projects</a></li>
+          <li><a class="nav-link" href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <main class="container">
+  <main id="main-content">
+    <div class="container">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="stack-lg">
+          <div class="stack">
+            <p class="eyebrow">Sameersoni</p>
+            <h1 id="hero-heading" class="display-title">Hi, I'm Sameer Soni.</h1>
+            <p class="lead">Software developer building products, exploring technology, and sharing ideas.</p>
+          </div>
+          <div class="cluster">
+            <a class="button button-primary" href="/projects.html">View Projects</a>
+            <a class="button button-secondary" href="/contact.html">Get in Touch</a>
+          </div>
+        </div>
+      </section>
 
-        <section class="card">
+      <!-- Featured Projects -->
+      <section class="section" aria-labelledby="featured-projects-heading">
+        <div class="section-header section-header-row">
+          <div class="stack-sm">
+            <p class="eyebrow">Selected Work</p>
+            <h2 id="featured-projects-heading" class="section-title">Featured Projects</h2>
+          </div>
+          <a class="arrow-link" href="/projects.html">All projects <span aria-hidden="true">&rarr;</span></a>
+        </div>
 
-            <h1>Sameersoni</h1>
+        <div class="grid grid-2">
+          <article class="card card-interactive border-dashed">
+            <div class="card-header">
+              <h3 class="card-title">Project One</h3>
+              <span class="badge">Placeholder</span>
+            </div>
+            <p class="card-body">A featured product or open-source project will live here. Summarize the problem it solves, your role, and the outcome.</p>
+            <div class="card-footer">
+              <ul class="tag-list" aria-label="Technologies">
+                <li class="tag">TypeScript</li>
+                <li class="tag">Web</li>
+              </ul>
+              <span class="entry-meta">Coming soon</span>
+            </div>
+          </article>
 
-            <h2>Hi, I'm Sameer Soni 👋</h2>
+          <article class="card card-interactive border-dashed">
+            <div class="card-header">
+              <h3 class="card-title">Project Two</h3>
+              <span class="badge">Placeholder</span>
+            </div>
+            <p class="card-body">Reserve this slot for a second standout build, developer tool, or case study as your portfolio grows.</p>
+            <div class="card-footer">
+              <ul class="tag-list" aria-label="Technologies">
+                <li class="tag">Systems</li>
+                <li class="tag">API</li>
+              </ul>
+              <span class="entry-meta">Coming soon</span>
+            </div>
+          </article>
+        </div>
+      </section>
 
-            <p>
-                Welcome to my personal website.
-            </p>
+      <!-- Latest Writing -->
+      <section class="section" aria-labelledby="latest-writing-heading">
+        <div class="section-header">
+          <p class="eyebrow">Notes &amp; Essays</p>
+          <h2 id="latest-writing-heading" class="section-title">Latest Writing</h2>
+        </div>
 
-            <p>
-                I'm a software developer who enjoys building products, exploring new technologies,
-                and sharing what I learn along the way.
-            </p>
+        <ul class="entry-list">
+          <li class="entry-item entry-item-row">
+            <div class="stack-sm">
+              <h3 class="entry-title">Article Placeholder — Building With Simplicity</h3>
+              <p class="entry-summary">Space reserved for technical notes, product reflections, and essays when the blog launches.</p>
+            </div>
+            <span class="entry-meta">Coming soon</span>
+          </li>
+          <li class="entry-item entry-item-row">
+            <div class="stack-sm">
+              <h3 class="entry-title">Article Placeholder — Lessons From Shipping Products</h3>
+              <p class="entry-summary">Future posts can link directly to dedicated articles without changing the site layout.</p>
+            </div>
+            <span class="entry-meta">Coming soon</span>
+          </li>
+          <li class="entry-item entry-item-row">
+            <div class="stack-sm">
+              <h3 class="entry-title">Article Placeholder — Exploring New Technology</h3>
+              <p class="entry-summary">Share experiments, architecture write-ups, and practical engineering insights here.</p>
+            </div>
+            <span class="entry-meta">Coming soon</span>
+          </li>
+        </ul>
+      </section>
 
-            <p>
-                This site is my digital home—a place for my projects, ideas,
-                experiments, and future ventures.
-            </p>
+      <!-- Skills -->
+      <section class="section" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="skills-heading" class="section-title">Skills</h2>
+        </div>
 
-        </section>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3 class="card-title">Languages</h3>
+            <p class="card-body">Replace with the core programming languages you work with every day.</p>
+            <ul class="tag-list" aria-label="Language placeholders">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">Add more</li>
+            </ul>
+          </article>
 
-    </main>
+          <article class="card">
+            <h3 class="card-title">Frontend &amp; UI</h3>
+            <p class="card-body">Interfaces focused on performance, clarity, accessibility, and responsive design.</p>
+            <ul class="tag-list" aria-label="Frontend placeholders">
+              <li class="tag">Responsive Design</li>
+              <li class="tag">Accessibility</li>
+              <li class="tag">Design Systems</li>
+            </ul>
+          </article>
 
-    <footer>
-        © 2026 Sameersoni • Built with HTML & Vercel
-    </footer>
+          <article class="card">
+            <h3 class="card-title">Backend &amp; Data</h3>
+            <p class="card-body">Placeholder for your server-side stack, APIs, databases, and cloud tooling.</p>
+            <ul class="tag-list" aria-label="Backend placeholders">
+              <li class="tag">APIs</li>
+              <li class="tag">Databases</li>
+              <li class="tag">Add more</li>
+            </ul>
+          </article>
 
+          <article class="card">
+            <h3 class="card-title">Product &amp; Workflow</h3>
+            <p class="card-body">Tools and practices for shipping clean, maintainable software reliably.</p>
+            <ul class="tag-list" aria-label="Workflow placeholders">
+              <li class="tag">Git</li>
+              <li class="tag">Vercel</li>
+              <li class="tag">Documentation</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact CTA -->
+      <section class="section" aria-labelledby="cta-heading">
+        <div class="callout">
+          <div class="stack-sm">
+            <h2 id="cta-heading" class="section-title">Let's build something thoughtful.</h2>
+            <p class="text-secondary text-sm">Interested in collaborating, discussing an idea, or just saying hello?</p>
+          </div>
+          <a class="button button-primary" href="/contact.html">Contact Me</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2026 Sameersoni &bull; Designed &amp; Built by Sameer Soni</p>
+    </div>
+  </footer>
 </body>
-
 </html>
