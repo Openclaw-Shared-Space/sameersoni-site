@@ -135,3 +135,14 @@ Technical SEO only *opens the door*. Rankings come from **relevance, entity clar
 - **Phase 2 (Weeks 2–6):** Auto-renew on `ola.cv`, `_dmarc` TXT, Bing Webmaster Tools, bump copyright year, verify `site:sameersoni.cv`.
 - **Phase 3 (Months 2–4):** Add `/blog` (stay HTML + `build.py` or migrate to Astro / Next.js preserving SEO parity), publish 1–2 real write-ups/tools per month.
 - **Phase 4 (Long-Term):** Dedicated project case studies (`/projects/<slug>`), RSS feed (`/feed.xml`), creative experiments, product/company pages.
+
+---
+
+## 8. Subdomain Architecture for React Apps
+
+Keep `sameersoni.cv` fast and SEO-clean while building interactive React projects on subdomains (`<app>.sameersoni.cv`):
+
+- **Separate repos & Vercel projects:** Point `<app>` in `ola.cv` DNS (`CNAME` → `cname.vercel-dns.com`) to its own Vercel project so React builds, dependencies, and CSP never touch `sameersoni.cv`.
+- **Link from `/projects`:** Link to `https://<app>.sameersoni.cv` from `sameersoni.cv/projects` (and Featured Projects) so Google discovers and associates them with your brand.
+- **Stack per subdomain:** Use plain **Vite React** for interactive tools/authenticated apps (set clear `<title>`, `<meta name="description">`, and `og:` tags in `index.html`), or **Next.js / Astro** if the subdomain has multi-page public content that should rank on Google.
+- **Independent SEO files:** Give each public subdomain its own `robots.txt`, `sitemap.xml`, and `canonical` pointing to `https://<app>.sameersoni.cv/...`. *(All `*.sameersoni.cv` subdomains are already verified under your Google Search Console Domain property.)*
