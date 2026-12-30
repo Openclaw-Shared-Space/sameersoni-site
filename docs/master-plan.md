@@ -16,7 +16,22 @@
 | **Security Headers** | Done | HSTS (`max-age=63072000`), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, strict CSP (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). |
 | **Accessibility** | Done | Semantic landmarks, skip link, single `<h1>` per page, `:focus-visible`, `prefers-reduced-motion`, WCAG **AA/AAA** contrast in light & dark modes (light muted `#63636c` = `5.70:1` on `#fafafa`). |
 | **Search Console** | In Progress | Domain verified via `ola.cv` DNS TXT; URL confirmed crawlable. Indexing typically takes days to ~2 weeks. |
-| **Real Content** | **In Progress** | Email (`hello@sameersoni.cv`), LinkedIn, GitHub, `/contact` form, and `Person` JSON-LD are live; placeholders remain for X, Projects, Skills, and Writing. |
+| **Real Content** | **In Progress** | Email (`hello@sameersoni.cv`), LinkedIn, GitHub, `/contact` form, and `WebSite` + `Person` JSON-LD are live; placeholders remain for X, Projects, Skills, and Writing. |
+
+---
+
+## External Services & Dependencies
+
+Zero npm packages or build dependencies — only 6 free external services power the live site:
+
+| Service | Role | Plan / Cost | Justification |
+| :--- | :--- | :--- | :--- |
+| **`ola.cv`** | Domain registrar & authoritative DNS (`sameersoni.cv`) | Paid annual domain renewal | Holds DNS records (`A`/CNAME to Vercel, ImprovMX `MX`/`SPF`, Resend `send.`/`DKIM`, Google verification `TXT`) with optional DNSSEC. |
+| **GitHub** | Source of truth (`sameersoni-site/sameersoni-site`) | Free (Public repo) | Version control, commit history, and webhook trigger for Vercel deploys (must stay public on Hobby for org auto-deploy). |
+| **Vercel** | Static hosting, CDN, SSL, `api/contact.js` serverless & Firewall | Free (Hobby) | Zero-config HTTPS, clean URLs, custom security headers/CSP, `ignoreCommand` build skipping, and 1 free edge rate-limit rule (`403` Deny on `/api/contact`). |
+| **ImprovMX** | Inbound email forwarding (`hello@sameersoni.cv` → Gmail) | Free | Delivers mail sent to `@sameersoni.cv` straight into Gmail while keeping your personal Gmail address private. |
+| **Resend** | Outbound email (Gmail SMTP + `POST /api/contact` API) | Free (3,000/mo, 100/day) | Sends replies *as* `hello@sameersoni.cv` from Gmail and powers the `/contact` form serverless function with DKIM/SPF on `send.sameersoni.cv`. |
+| **Google Search Console** | Search indexing, sitemap monitoring & diagnostics | Free | Verifies domain ownership, submits `sitemap.xml`, requests indexing, and tracks search impressions/clicks. |
 
 ---
 
