@@ -113,14 +113,22 @@ function buildEmailHtml({ name, email, message }) {
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replace(/\r\n|\r|\n/g, "<br>");
-  const sentAt = new Date().toUTCString();
+  const sentAt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Singapore",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(new Date());
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Contact Message</title>
+  <title>New Message from ${safeName}</title>
 </head>
 <body style="margin:0;padding:24px 16px;background-color:#fafafa;color:#18181b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background-color:#ffffff;border:1px solid #e4e4e7;border-radius:10px;overflow:hidden;">
@@ -132,8 +140,8 @@ function buildEmailHtml({ name, email, message }) {
               <span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:6px;background-color:#18181b;color:#fafafa;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;vertical-align:middle;">SS</span>
               <span style="margin-left:8px;font-size:15px;font-weight:600;color:#18181b;vertical-align:middle;">Sameersoni</span>
             </td>
-            <td align="right" style="vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#63636c;text-transform:uppercase;letter-spacing:0.06em;">
-              Contact Form
+            <td align="right" style="vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#63636c;">
+              <a href="https://sameersoni.cv" style="color:#63636c;text-decoration:none;">sameersoni.cv</a>
             </td>
           </tr>
         </table>
@@ -146,7 +154,7 @@ function buildEmailHtml({ name, email, message }) {
           <tr>
             <td style="padding:12px 16px;font-size:13px;line-height:1.6;">
               <div><strong style="color:#52525b;">From:</strong> <span style="color:#18181b;">${safeName}</span></div>
-              <div><strong style="color:#52525b;">Reply-To:</strong> <a href="mailto:${safeEmail}" style="color:#18181b;text-decoration:underline;">${safeEmail}</a></div>
+              <div><strong style="color:#52525b;">Email:</strong> <a href="mailto:${safeEmail}" style="color:#18181b;text-decoration:underline;">${safeEmail}</a></div>
             </td>
           </tr>
         </table>
@@ -157,7 +165,7 @@ function buildEmailHtml({ name, email, message }) {
     </tr>
     <tr>
       <td style="padding:14px 24px;border-top:1px solid #e4e4e7;font-size:12px;color:#63636c;">
-        Sent from <a href="https://sameersoni.cv/contact" style="color:#52525b;text-decoration:underline;">sameersoni.cv/contact</a> &bull; ${escapeHtml(sentAt)}
+        ${escapeHtml(sentAt)} (SGT)
       </td>
     </tr>
   </table>
