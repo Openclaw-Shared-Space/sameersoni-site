@@ -8,7 +8,7 @@ Instructions and invariants for coding agents working in this repository.
 - **Owner:** Sameer Soni
 - **Canonical domain:** `https://sameersoni.cv` (`www.sameersoni.cv` 308-redirects to apex in Vercel)
 - **Repository:** Public GitHub repo (`Openclaw-Shared-Space/sameersoni-site`), auto-deployed to Vercel. Never commit secrets, personal emails, or private notes — `*.md` and `docs/` are excluded from production via `.vercelignore`, not hidden from GitHub.
-- **Current stack:** Pure semantic HTML5 + single shared CSS3 (`style.css`) + one zero-dependency Vercel Serverless Function (`api/contact.js` → Resend API). **Zero client-side JavaScript, zero frameworks, zero npm build tools.**
+- **Current stack:** Pure semantic HTML5 + single shared CSS3 (`style.css`) + one tiny progressive-enhancement script (`contact.js`, loaded *only* on `/contact`) + one zero-dependency Vercel Serverless Function (`api/contact.js` → Resend API). **Zero frameworks, zero npm build tools.**
 
 ## Repository Structure
 
@@ -22,8 +22,9 @@ Instructions and invariants for coding agents working in this repository.
 ├── index.html             # Home (/)
 ├── about.html             # About (/about)
 ├── projects.html          # Projects (/projects)
-├── contact.html           # Contact (/contact) — links + zero-JS POST form
-├── thanks.html            # Form submission confirmation (/thanks, noindex)
+├── contact.html           # Contact (/contact) — links + progressive-enhancement POST form
+├── contact.js             # Inline fetch handler for /contact (handles 200, 403/429, errors)
+├── thanks.html            # No-JS form confirmation fallback (/thanks, noindex)
 ├── 404.html               # Custom 404 (noindex)
 ├── api/
 │   └── contact.js         # Serverless POST /api/contact → Resend (env: RESEND_API_KEY)
@@ -38,7 +39,7 @@ Instructions and invariants for coding agents working in this repository.
 ## Non-Negotiable Invariants
 
 1. **No inline styles & no duplicated CSS:** Every style lives in `style.css`. Never add `style="..."` or `<style>` tags.
-2. **No client-side JavaScript unless explicitly approved:** Keep strict CSP working (`default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; ...`). Server-side `api/contact.js` uses built-in Node `fetch()` with `RESEND_API_KEY` from Vercel env vars (never commit keys!). Note: `<script type="application/ld+json">` is static data and safe under this CSP.
+2. **No additional client-side JavaScript unless explicitly approved:** Only `contact.js` is approved (for inline `/contact` form feedback and catching Vercel Firewall `403`/`429` responses cleanly). Keep strict CSP working (`default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; form-action 'self'; ...`). Server-side `api/contact.js` uses built-in Node `fetch()` with `RESEND_API_KEY` from Vercel env vars (never commit keys!). Note: `<script type="application/ld+json">` is static data and safe under this CSP.
 3. **Clean absolute internal URLs:**
    - Home links strictly to `/` (never `/index.html`).
    - Internal pages link to `/about`, `/projects`, `/contact` (no `.html` extension; `vercel.json` has `cleanUrls: true`).

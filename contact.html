@@ -11,6 +11,7 @@
   <link rel="canonical" href="https://sameersoni.cv/contact">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
+  <script src="/contact.js" defer></script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sameersoni">
@@ -131,6 +132,8 @@
             <label class="form-label" for="contact-message">Message</label>
             <textarea class="form-textarea" id="contact-message" name="message" maxlength="4000" placeholder="Tell me about your project, idea, or question..." required></textarea>
           </div>
+
+          <div class="form-status" id="form-status" hidden aria-live="polite"></div>
 
           <div class="form-actions">
             <button class="button button-primary" type="submit">Send Message</button>

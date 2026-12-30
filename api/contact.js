@@ -81,6 +81,34 @@ async function readBody(req) {
   return Object.fromEntries(new URLSearchParams(raw));
 }
 
+function wantsJson(req) {
+  return String(req.headers.accept || "").includes("application/json");
+}
+
+function sendJson(res, status, body) {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.end(JSON.stringify(body));
+}
+
+function sendError(req, res, status, heading, message) {
+  if (wantsJson(req)) {
+    return sendJson(res, status, { ok: false, heading, error: message });
+  }
+  return sendHtmlPage(res, status, heading, message);
+}
+
+function sendSuccess(req, res) {
+  if (wantsJson(req)) {
+    return sendJson(res, 200, {
+      ok: true,
+      message: "Your message has been delivered to hello@sameersoni.cv. I'll reply as soon as I can.",
+    });
+  }
+  return redirect(res, "/thanks");
+}
+
 function redirect(res, location) {
   res.statusCode = 303;
   res.setHeader("Location", location);
@@ -90,7 +118,8 @@ function redirect(res, location) {
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return sendHtmlPage(
+    return sendError(
+      req,
       res,
       405,
       "Method not allowed.",
@@ -101,7 +130,8 @@ module.exports = async function handler(req, res) {
   // Basic cross-site POST guard (allow missing Origin for strict privacy browsers)
   const origin = req.headers.origin;
   if (origin && !ALLOWED_ORIGINS.has(origin) && !origin.endsWith(".vercel.app")) {
-    return sendHtmlPage(
+    return sendError(
+      req,
       res,
       403,
       "Request blocked.",
@@ -113,7 +143,7 @@ module.exports = async function handler(req, res) {
 
   // Honeypot check: bots fill the hidden "website" field — silently succeed
   if (data.website && String(data.website).trim() !== "") {
-    return redirect(res, "/thanks");
+    return sendSuccess(req, res);
   }
 
   const name = String(data.name || "").replace(/[\r\n]+/g, " ").trim();
@@ -121,7 +151,8 @@ module.exports = async function handler(req, res) {
   const message = String(data.message || "").trim();
 
   if (!name || name.length > MAX_NAME) {
-    return sendHtmlPage(
+    return sendError(
+      req,
       res,
       400,
       "Invalid name.",
@@ -129,7 +160,8 @@ module.exports = async function handler(req, res) {
     );
   }
   if (!email || email.length > MAX_EMAIL || !EMAIL_RE.test(email)) {
-    return sendHtmlPage(
+    return sendError(
+      req,
       res,
       400,
       "Invalid email.",
@@ -137,7 +169,8 @@ module.exports = async function handler(req, res) {
     );
   }
   if (!message || message.length > MAX_MESSAGE) {
-    return sendHtmlPage(
+    return sendError(
+      req,
       res,
       400,
       "Invalid message.",
@@ -148,7 +181,8 @@ module.exports = async function handler(req, res) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("Missing RESEND_API_KEY environment variable");
-    return sendHtmlPage(
+    return sendError(
+      req,
       res,
       503,
       "Form temporarily unavailable.",
@@ -178,7 +212,8 @@ module.exports = async function handler(req, res) {
     if (!response.ok) {
       const errText = await response.text().catch(() => "");
       console.error("Resend API error:", response.status, errText);
-      return sendHtmlPage(
+      return sendError(
+        req,
         res,
         502,
         "Couldn't send message.",
@@ -186,10 +221,11 @@ module.exports = async function handler(req, res) {
       );
     }
 
-    return redirect(res, "/thanks");
+    return sendSuccess(req, res);
   } catch (err) {
     console.error("Contact form error:", err);
-    return sendHtmlPage(
+    return sendError(
+      req,
       res,
       502,
       "Couldn't send message.",
