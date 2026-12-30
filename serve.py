@@ -10,6 +10,10 @@ from urllib.parse import unquote
 class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
     """Serve extensionless HTML routes (/about -> about.html) and 404.html."""
 
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def do_GET(self):
         raw_path, _, query = self.path.partition("?")
         clean_path = unquote(raw_path).rstrip("/") or "/"
