@@ -12,8 +12,9 @@
 
 ## Short-Term Polish
 
-- [ ] **Add DMARC TXT record** (`_dmarc` → `v=DMARC1; p=none;`) on `ola.cv` for stronger email deliverability *(You)*
-- [ ] **Enable domain auto-renew & registrar lock** on `ola.cv` *(keep the Google & Zoho verification TXT records!)* *(You)*
+- [ ] **Add DMARC TXT record** (`_dmarc` → `v=DMARC1; p=none;`) on `ola.cv` for stronger email deliverability *(optional)* *(You)*
+- [ ] **Remove leftover `zoho-verification` TXT record** on `ola.cv` *(optional cleanup)* *(You)*
+- [ ] **Enable domain auto-renew & registrar lock** on `ola.cv` *(keep the Google verification TXT record!)* *(You)*
 - [ ] **Import site into Bing Webmaster Tools** from Google Search Console *(You)*
 - [ ] **Add `apple-touch-icon.png` (180×180)** for iOS home-screen bookmarks *(Agent)*
 - [ ] **Bump footer copyright year** `© 2026` → `© 2027` after New Year's *(Agent)*

@@ -103,8 +103,8 @@ Technical SEO only *opens the door*. Rankings come from **relevance, entity clar
 ## 6. Things You May Have Missed
 
 1. **Duplicate `.vercel.app` URL (`sameersoni-site.vercel.app`)** — Canonical tags point to `sameersoni.cv`; optionally add `X-Robots-Tag: noindex` for `*.vercel.app` later.
-2. **Email (`hello@sameersoni.cv`)** — Live via Zoho Mail Free (MX + SPF + verification TXT active). Optional: add a `_dmarc` TXT record for stronger deliverability.
-3. **DNS & domain renewal (`ola.cv`)** — Turn on auto-renew and registrar lock; **keep the Google and Zoho verification TXT records permanently**.
+2. **Email (`hello@sameersoni.cv`)** — Live inside Gmail using **ImprovMX** (free inbound forwarding on root MX + SPF) and **Resend** (free outbound SMTP on `send.sameersoni.cv` + DKIM). Optional: add a `_dmarc` TXT record for stronger deliverability.
+3. **DNS & domain renewal (`ola.cv`)** — Turn on auto-renew and registrar lock; **keep the Google verification TXT record permanently** (leftover `zoho-verification` TXT can be removed anytime).
 4. **Theme toggle persistence** — CSS-only toggle resets on navigation/reload (intentional zero-JS trade-off).
 5. **Minor assets** — `apple-touch-icon.png` (`180×180`).
 6. **Privacy-friendly analytics** — Optional later (Vercel Web Analytics / Plausible / Umami); remember CSP.
