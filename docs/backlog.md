@@ -16,7 +16,6 @@
 - [ ] **Remove leftover `zoho-verification` TXT record** on `ola.cv` *(optional cleanup)* *(You)*
 - [ ] **Enable domain auto-renew & registrar lock** on `ola.cv` *(keep the Google verification TXT record!)* *(You)*
 - [ ] **Import site into Bing Webmaster Tools** from Google Search Console *(You)*
-- [ ] **Add `apple-touch-icon.png` (180×180)** for iOS home-screen bookmarks *(Agent)*
 - [ ] **Bump footer copyright year** `© 2026` → `© 2027` after New Year's *(Agent)*
 - [ ] **Verify `site:sameersoni.cv`** appears in Google Search and check Search Console Coverage/Performance *(Check in 1–2 weeks)*
 

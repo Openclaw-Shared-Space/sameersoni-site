@@ -19,6 +19,7 @@ Personal website and portfolio of **Sameer Soni**, hosted on Vercel at **[https:
 ├── style.css           # Shared stylesheet & design system (light/dark)
 ├── theme.js            # Persistent cross-page & cross-tab theme toggle (with CSS fallback)
 ├── favicon.svg         # Adaptive SVG monogram favicon
+├── apple-touch-icon.png# 180x180 iOS/Safari home-screen icon
 ├── og-image.png        # 1200x630 Open Graph preview image
 ├── robots.txt          # Crawler rules & sitemap pointer
 ├── sitemap.xml         # Canonical URL sitemap

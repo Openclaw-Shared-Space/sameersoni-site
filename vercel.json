@@ -14,7 +14,7 @@
       ]
     },
     {
-      "source": "/(favicon\\.svg|og-image\\.png)",
+      "source": "/(favicon\\.svg|og-image\\.png|apple-touch-icon\\.png)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
       ]

@@ -31,6 +31,7 @@ Instructions and invariants for coding agents working in this repository.
 ├── style.css              # Single shared stylesheet & design system
 ├── theme.js               # Flicker-free theme persistence across pages & tabs (CSS fallback without JS)
 ├── favicon.svg            # Adaptive light/dark SVG monogram favicon
+├── apple-touch-icon.png   # 180x180 iOS/iPadOS Safari home-screen & bookmark icon
 ├── og-image.png           # 1200x630 Open Graph preview image
 ├── robots.txt             # Allows crawling, points to sitemap.xml
 ├── sitemap.xml            # Clean canonical URLs
