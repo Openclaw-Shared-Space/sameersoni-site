@@ -6,6 +6,27 @@
   const submitBtn = form.querySelector('button[type="submit"]');
   const defaultBtnText = submitBtn ? submitBtn.textContent : "Send Message";
 
+  function appendTextWithEmail(container, detail) {
+    const email = "hello@sameersoni.cv";
+    const idx = detail.indexOf(email);
+    if (idx === -1) {
+      container.textContent = detail;
+      return;
+    }
+
+    const before = detail.slice(0, idx);
+    const after = detail.slice(idx + email.length);
+    if (before) container.append(document.createTextNode(before));
+
+    const link = document.createElement("a");
+    link.className = "inline-link";
+    link.href = `mailto:${email}`;
+    link.textContent = email;
+    container.append(link);
+
+    if (after) container.append(document.createTextNode(after));
+  }
+
   function showStatus(kind, heading, detail) {
     statusEl.className = `form-status form-status-${kind}`;
     statusEl.setAttribute("role", kind === "error" ? "alert" : "status");
@@ -17,7 +38,7 @@
 
     const text = document.createElement("p");
     text.className = "form-status-text";
-    text.textContent = detail;
+    appendTextWithEmail(text, detail);
 
     statusEl.append(title, text);
     statusEl.hidden = false;
@@ -79,7 +100,7 @@
           heading || "Too many messages right now.",
           heading && errorText
             ? errorText
-            : "Please wait a few minutes before trying again, or email hello@sameersoni.cv."
+            : "Please wait a few minutes before trying again, or email hello@sameersoni.cv"
         );
         return;
       }
@@ -88,13 +109,13 @@
         "error",
         heading || "Couldn't send message.",
         errorText ||
-          "Something went wrong. Please try again or email hello@sameersoni.cv directly."
+          "Something went wrong. Please try again or email hello@sameersoni.cv"
       );
     } catch {
       showStatus(
         "error",
         "Network error.",
-        "Couldn't reach the server. Please check your connection or email hello@sameersoni.cv directly."
+        "Couldn't reach the server. Please check your connection or email hello@sameersoni.cv"
       );
     } finally {
       if (submitBtn) {
