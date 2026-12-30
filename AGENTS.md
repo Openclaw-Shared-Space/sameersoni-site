@@ -1,0 +1,74 @@
+# AGENTS.md — Sameersoni (`sameersoni.cv`)
+
+Instructions and invariants for coding agents working in this repository.
+
+## Project Overview
+
+- **Brand:** Sameersoni
+- **Owner:** Sameer Soni
+- **Canonical domain:** `https://sameersoni.cv` (`www.sameersoni.cv` 308-redirects to apex in Vercel)
+- **Repository:** Private GitHub repo (`Openclaw-Shared-Space/sameersoni-site`), auto-deployed to Vercel
+- **Current stack:** Pure semantic HTML5 + single shared CSS3 (`style.css`). **Zero JavaScript, zero frameworks, zero build tools.**
+
+## Repository Structure
+
+```text
+├── AGENTS.md              # This file (excluded from deploy via .vercelignore)
+├── docs/
+│   ├── backlog.md         # Living task tracker — add new items, REMOVE completed ones
+│   └── master-plan.md     # SEO strategy, stack trade-offs, Do's/Don'ts & roadmap
+├── .vercelignore          # Prevents *.md and docs/ from deploying publicly
+├── index.html             # Home (/)
+├── about.html             # About (/about)
+├── projects.html          # Projects (/projects)
+├── contact.html           # Contact (/contact)
+├── 404.html               # Custom 404 (noindex)
+├── style.css              # Single shared stylesheet & design system
+├── favicon.svg            # Adaptive light/dark SVG monogram favicon
+├── og-image.png           # 1200x630 Open Graph preview image
+├── robots.txt             # Allows crawling, points to sitemap.xml
+├── sitemap.xml            # Clean canonical URLs
+└── vercel.json            # cleanUrls, security headers (incl. strict CSP), caching
+```
+
+## Non-Negotiable Invariants
+
+1. **No inline styles & no duplicated CSS:** Every style lives in `style.css`. Never add `style="..."` or `<style>` tags.
+2. **No JavaScript unless explicitly approved:** Keep strict CSP working (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). Note: `<script type="application/ld+json">` is static data and safe under this CSP.
+3. **Clean absolute internal URLs:**
+   - Home links strictly to `/` (never `/index.html`).
+   - Internal pages link to `/about`, `/projects`, `/contact` (no `.html` extension; `vercel.json` has `cleanUrls: true`).
+4. **Identical shared chrome across every HTML page:**
+   - `<header class="site-header">` (brand mark, primary nav with `aria-current="page"`, CSS-only `#theme-toggle` checkbox + label).
+   - `<footer class="site-footer">` (`© 2026 Sameersoni • Designed & Built by Sameer Soni` — update year when appropriate).
+   - Common `<head>` tags: charset, viewport, light/dark `theme-color`, `favicon.svg`, `/style.css`.
+5. **SEO & Accessibility on every public page:**
+   - Unique `<title>` and `<meta name="description">`, `<link rel="canonical" href="https://sameersoni.cv/...">`.
+   - Open Graph + Twitter `summary_large_image` tags pointing to `https://sameersoni.cv/og-image.png` (`1200×630`).
+   - Single `<h1>` per page, semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), skip link, `:focus-visible`, `prefers-reduced-motion` respected, WCAG AA+ contrast in both light and dark modes.
+6. **Never expose internal docs publicly:** Keep `*.md` and `docs/` in `.vercelignore`. Verify any newly added internal directory is also ignored.
+7. **Keep `docs/backlog.md` current:** Add newly discovered tasks; **delete** completed items once verified live.
+
+## Design System Notes (`style.css`)
+
+- CSS custom properties define light (default) and dark (`prefers-color-scheme: dark`) palettes.
+- Manual CSS-only theme toggle uses `:root:has(#theme-toggle:checked)` to invert the system preference (gracefully hidden via `@supports not selector(:has(*))`). Does not persist across reloads without JS.
+- Mobile-first breakpoints: `40rem` (640px) and `64rem` (1024px).
+- Never duplicate tokens inconsistently — light-mode overrides appear both in `:root` and inside `@media (prefers-color-scheme: dark) { :root:has(#theme-toggle:checked) { ... } }`.
+
+## Local Preview & Verification
+
+```bash
+python3 -m http.server 8000
+```
+
+Before pushing changes:
+1. Confirm `vercel.json` is valid JSON, `sitemap.xml` and `favicon.svg` are valid XML.
+2. Confirm CSS braces are balanced and all `var(--...)` and HTML class names are defined in `style.css`.
+3. Confirm header (excluding `aria-current`) and footer are byte-for-byte identical across all HTML pages.
+4. Confirm zero inline `style=` attributes, zero `.html` internal links, and zero unintended `<script>` tags.
+5. Remember: `git remote origin` uses SSH (`git@github.com:Openclaw-Shared-Space/sameersoni-site.git`).
+
+## Future Stack Migration Note
+
+If the user decides to migrate to **Astro** or **Next.js (App Router)**, preserve all SEO signals listed in `docs/master-plan.md` §4 (exact clean URLs, server/static-rendered `<head>` metadata, `robots.txt`, `sitemap.xml`, `404`, security headers, and Core Web Vitals). Never migrate to a plain client-side-rendered (CSR) React SPA.
