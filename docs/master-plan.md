@@ -16,7 +16,7 @@
 | **Security Headers** | Done | HSTS (`max-age=63072000`), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, strict CSP (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). |
 | **Accessibility** | Done | Semantic landmarks, skip link, single `<h1>` per page, `:focus-visible`, `prefers-reduced-motion`, WCAG **AA/AAA** contrast in light & dark modes (light muted `#63636c` = `5.70:1` on `#fafafa`). |
 | **Search Console** | In Progress | Domain verified via `ola.cv` DNS TXT; URL confirmed crawlable. Indexing typically takes days to ~2 weeks. |
-| **Real Content** | **In Progress** | Email (`hello@sameersoni.cv`) is live; placeholders remain for social links, Projects, Skills, and Writing. |
+| **Real Content** | **In Progress** | Email (`hello@sameersoni.cv`), LinkedIn, `/contact` form, and `Person` JSON-LD are live; placeholders remain for GitHub, X, Projects, Skills, and Writing. |
 
 ---
 

@@ -5,8 +5,8 @@
 
 ## Next Up (Queued)
 
-- [ ] **Replace remaining placeholder content** — GitHub, LinkedIn, X links, skills, and 1–4 projects *(Email `hello@sameersoni.cv` + `/contact` form are live)* *(You share → Agent updates & pushes)*
-- [ ] **Add `Person` JSON-LD schema** on `index.html` using real links (`sameAs`) *(Agent, right after placeholders)*
+- [ ] **Replace remaining placeholder content** — GitHub, X links, skills, and 1–4 projects *(Email `hello@sameersoni.cv`, LinkedIn, & `/contact` form are live)* *(You share → Agent updates & pushes)*
+- [ ] **Expand `Person` JSON-LD `sameAs`** on `index.html` once GitHub & X URLs are added *(Agent)*
 - [ ] **Submit sitemap & request indexing** in Google Search Console for `/`, `/about`, `/projects`, `/contact` *(You — confirm if all 4 submitted)*
 - [ ] **Link `https://sameersoni.cv`** from GitHub, LinkedIn, and X profiles *(You)*
 
