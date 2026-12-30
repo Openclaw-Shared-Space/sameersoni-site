@@ -7,7 +7,7 @@ Instructions and invariants for coding agents working in this repository.
 - **Brand:** Sameersoni
 - **Owner:** Sameer Soni
 - **Canonical domain:** `https://sameersoni.cv` (`www.sameersoni.cv` 308-redirects to apex in Vercel)
-- **Repository:** Public GitHub repo (`Openclaw-Shared-Space/sameersoni-site`), auto-deployed to Vercel. Never commit secrets, personal emails, or private notes — `*.md` and `docs/` are excluded from production via `.vercelignore`, not hidden from GitHub.
+- **Repository:** Public GitHub repo (`sameersoni-site/sameersoni-site`), auto-deployed to Vercel. Never commit secrets, personal emails, or private notes — `*.md` and `docs/` are excluded from production via `.vercelignore`, not hidden from GitHub.
 - **Current stack:** Pure semantic HTML5 + single shared CSS3 (`style.css`) + two tiny progressive-enhancement scripts (`theme.js` for persistent cross-tab theme state; `contact.js` *only* on `/contact`) + one zero-dependency Vercel Serverless Function (`api/contact.js` → Resend API). **Zero frameworks, zero npm build tools.**
 
 ## Repository Structure
@@ -77,7 +77,7 @@ Before pushing changes:
 2. Confirm CSS braces are balanced and all `var(--...)` and HTML class names are defined in `style.css`.
 3. Confirm header (excluding `aria-current`) and footer are byte-for-byte identical across all HTML pages.
 4. Confirm zero inline `style=` attributes, zero `.html` internal links, and zero unintended `<script>` tags.
-5. Remember: `git remote origin` uses SSH (`git@github.com:Openclaw-Shared-Space/sameersoni-site.git`).
+5. Remember: `git remote origin` uses SSH (`git@github.com:sameersoni-site/sameersoni-site.git`).
 
 ## Future Stack Migration Note
 

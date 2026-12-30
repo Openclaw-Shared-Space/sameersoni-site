@@ -9,7 +9,7 @@
 | Area | Status | Details |
 | :--- | :--- | :--- |
 | **Live Domain** | Done | `https://sameersoni.cv` is primary (`200 OK`); `www.sameersoni.cv` redirects `308` → apex. |
-| **Hosting & Repo** | Done | Public GitHub repo (`Openclaw-Shared-Space/sameersoni-site`), auto-deployed to Vercel. Internal `*.md` and `docs/` excluded from production via `.vercelignore`; docs-only pushes skip deploys via `ignoreCommand` in `vercel.json`. |
+| **Hosting & Repo** | Done | Public GitHub repo (`sameersoni-site/sameersoni-site`), auto-deployed to Vercel. Internal `*.md` and `docs/` excluded from production via `.vercelignore`; docs-only pushes skip deploys via `ignoreCommand` in `vercel.json`. |
 | **Tech Stack** | Done | Pure HTML5 + single shared CSS3 (`style.css`) + `theme.js` (theme persistence) + `contact.js` (on `/contact`) + `api/contact.js` serverless function (Resend API). Zero frameworks, zero npm build tools. |
 | **Deployed Files (16)** | Done | `index.html`, `about.html`, `projects.html`, `contact.html`, `contact.js`, `thanks.html`, `404.html`, `api/contact.js`, `style.css`, `theme.js`, `vercel.json`, `favicon.svg`, `apple-touch-icon.png`, `og-image.png`, `robots.txt`, `sitemap.xml`. |
 | **Speed & Weight** | Done | Homepage initial load ≈ **7.9 KB gzipped** (`/` `2.6 KB`, `style.css` `4.7 KB`, `favicon.svg` `0.5 KB`). `og-image.png` is `55.8 KB` (social crawlers only). |
