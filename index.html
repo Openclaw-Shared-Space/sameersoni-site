@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://sameersoni.cv/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
 
   <meta property="og:type" content="website">
@@ -15,9 +16,14 @@
   <meta property="og:title" content="Sameersoni — Sameer Soni | Software Developer">
   <meta property="og:description" content="Software developer building products, exploring technology, and sharing ideas.">
   <meta property="og:url" content="https://sameersoni.cv/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://sameersoni.cv/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sameersoni — Hi, I'm Sameer Soni. Software developer building products, exploring technology, and sharing ideas.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sameersoni — Sameer Soni | Software Developer">
   <meta name="twitter:description" content="Software developer building products, exploring technology, and sharing ideas.">
+  <meta name="twitter:image" content="https://sameersoni.cv/og-image.png">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -31,11 +37,21 @@
       <nav class="site-nav" aria-label="Primary">
         <ul class="nav-list">
           <li><a class="nav-link" href="/" aria-current="page">Home</a></li>
-          <li><a class="nav-link" href="/about.html">About</a></li>
-          <li><a class="nav-link" href="/projects.html">Projects</a></li>
-          <li><a class="nav-link" href="/contact.html">Contact</a></li>
+          <li><a class="nav-link" href="/about">About</a></li>
+          <li><a class="nav-link" href="/projects">Projects</a></li>
+          <li><a class="nav-link" href="/contact">Contact</a></li>
         </ul>
       </nav>
+      <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle" aria-label="Toggle color theme">
+      <label class="theme-toggle" for="theme-toggle" title="Toggle color theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </label>
     </div>
   </header>
 
@@ -50,8 +66,8 @@
             <p class="lead">Software developer building products, exploring technology, and sharing ideas.</p>
           </div>
           <div class="cluster">
-            <a class="button button-primary" href="/projects.html">View Projects</a>
-            <a class="button button-secondary" href="/contact.html">Get in Touch</a>
+            <a class="button button-primary" href="/projects">View Projects</a>
+            <a class="button button-secondary" href="/contact">Get in Touch</a>
           </div>
         </div>
       </section>
@@ -63,7 +79,7 @@
             <p class="eyebrow">Selected Work</p>
             <h2 id="featured-projects-heading" class="section-title">Featured Projects</h2>
           </div>
-          <a class="arrow-link" href="/projects.html">All projects <span aria-hidden="true">&rarr;</span></a>
+          <a class="arrow-link" href="/projects">All projects <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
 
         <div class="grid grid-2">
@@ -189,7 +205,7 @@
             <h2 id="cta-heading" class="section-title">Let's build something thoughtful.</h2>
             <p class="text-secondary text-sm">Interested in collaborating, discussing an idea, or just saying hello?</p>
           </div>
-          <a class="button button-primary" href="/contact.html">Contact Me</a>
+          <a class="button button-primary" href="/contact">Contact Me</a>
         </div>
       </section>
     </div>
