@@ -23,6 +23,19 @@
     statusEl.hidden = false;
   }
 
+  function readString(val) {
+    return typeof val === "string" && val.trim() ? val : null;
+  }
+
+  function extractError(data) {
+    if (!data || typeof data !== "object") return null;
+    if (readString(data.error)) return data.error;
+    if (data.error && typeof data.error === "object" && readString(data.error.message)) {
+      return data.error.message;
+    }
+    return readString(data.message);
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     statusEl.hidden = true;
@@ -52,25 +65,29 @@
         showStatus(
           "success",
           "Message sent.",
-          data.message || "Your message has been delivered to hello@sameersoni.cv."
+          readString(data.message) || "Your message has been delivered to hello@sameersoni.cv."
         );
         return;
       }
 
+      const heading = readString(data && data.heading);
+      const errorText = extractError(data);
+
       if (response.status === 403 || response.status === 429) {
         showStatus(
           "error",
-          data && data.heading ? data.heading : "Too many messages right now.",
-          (data && data.error) ||
-            "Please wait a few minutes and try again, or email hello@sameersoni.cv directly."
+          heading || "Too many messages right now.",
+          heading && errorText
+            ? errorText
+            : "Please wait a few minutes and try again, or email hello@sameersoni.cv directly."
         );
         return;
       }
 
       showStatus(
         "error",
-        (data && data.heading) || "Couldn't send message.",
-        (data && data.error) ||
+        heading || "Couldn't send message.",
+        errorText ||
           "Something went wrong. Please try again or email hello@sameersoni.cv directly."
       );
     } catch {
