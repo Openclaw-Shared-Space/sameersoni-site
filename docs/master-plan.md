@@ -43,7 +43,7 @@
 ### What Actually Makes You Rank #1 (Off-Page & Content)
 Technical SEO only *opens the door*. Rankings come from **relevance, entity clarity, and links**:
 
-1. **Replace placeholders with real identity & work** — Google currently sees generic text (`Project One`, `Article Placeholder`, `your-email@sameersoni.cv`). Real copy gives Google actual keywords and topics to associate with you.
+1. **Replace placeholders with real identity & work** — Email is now live (`hello@sameersoni.cv`), while placeholders remain for social profiles, `Project One`, and `Article Placeholder`. Real copy gives Google actual keywords and topics to associate with you.
 2. **Build consistent entity signals (`sameAs` loop)** — Put `https://sameersoni.cv` in your bio/website field on GitHub, LinkedIn, X/Twitter, and any developer profiles you use, and link back to those exact profiles from `/contact`.
 3. **Add `Person` JSON-LD structured data** — Add `<script type="application/ld+json">` on `index.html` linking `name: "Sameer Soni"`, `alternateName: "Sameersoni"`, `url: "https://sameersoni.cv"`, and `sameAs: [...]`. Static JSON data is not executable JS, so our strict CSP still blocks all scripts.
 4. **Publish original, specific content** — Short, honest posts about real problems you solved, tools you built, or lessons learned outperform generic "Intro to X" posts.
