@@ -65,7 +65,7 @@
         showStatus(
           "success",
           "Message sent.",
-          readString(data.message) || "Thanks for reaching out — I'll get back to you soon."
+          readString(data.message) || "Message received. I'll get back to you shortly."
         );
         return;
       }
