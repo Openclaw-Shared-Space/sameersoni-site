@@ -1,4 +1,3 @@
 # Exclude internal documentation and agent guides from public Vercel deployments
 *.md
 docs/
-.git/
