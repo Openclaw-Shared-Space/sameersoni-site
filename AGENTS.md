@@ -14,6 +14,7 @@ Instructions and invariants for coding agents working in this repository.
 
 ```text
 ├── AGENTS.md              # This file (excluded from deploy via .vercelignore)
+├── README.md              # Public repo overview (excluded from deploy via .vercelignore)
 ├── docs/
 │   ├── backlog.md         # Living task tracker — add new items, REMOVE completed ones
 │   └── master-plan.md     # SEO strategy, stack trade-offs, Do's/Don'ts & roadmap
@@ -28,7 +29,7 @@ Instructions and invariants for coding agents working in this repository.
 ├── og-image.png           # 1200x630 Open Graph preview image
 ├── robots.txt             # Allows crawling, points to sitemap.xml
 ├── sitemap.xml            # Clean canonical URLs
-└── vercel.json            # cleanUrls, security headers (incl. strict CSP), caching
+└── vercel.json            # cleanUrls, ignoreCommand, security headers (incl. strict CSP), caching
 ```
 
 ## Non-Negotiable Invariants
@@ -48,6 +49,7 @@ Instructions and invariants for coding agents working in this repository.
    - Single `<h1>` per page, semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), skip link, `:focus-visible`, `prefers-reduced-motion` respected, WCAG AA+ contrast in both light and dark modes.
 6. **Never expose internal docs publicly:** Keep `*.md` and `docs/` in `.vercelignore`. Verify any newly added internal directory is also ignored.
 7. **Keep `docs/backlog.md` current:** Add newly discovered tasks; **delete** completed items once verified live.
+8. **Keep all `.md` docs always in sync with the repo:** Agents are explicitly expected and required to update `AGENTS.md`, `README.md`, `docs/master-plan.md`, and `docs/backlog.md` in the **same commit** whenever the repo structure, tech stack, scripts/build tooling, `vercel.json` / `.vercelignore` rules, SEO setup, or invariants change. Never leave stale documentation behind. *(Note: `vercel.json` sets `ignoreCommand` so commits touching only `*.md`, `docs/`, or `.vercelignore` skip Vercel deploys automatically.)*
 
 ## Design System Notes (`style.css`)
 
