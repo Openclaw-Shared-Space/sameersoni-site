@@ -5,8 +5,7 @@
 
 ## Next Up (Queued)
 
-- [ ] **Add `RESEND_API_KEY` env var in Vercel** (`Settings → Environment Variables`) and send a live test via `/contact` form *(You)*
-- [ ] **Replace remaining placeholder content** — GitHub, LinkedIn, X links, skills, and 1–4 projects *(Email `hello@sameersoni.cv` is live)* *(You share → Agent updates & pushes)*
+- [ ] **Replace remaining placeholder content** — GitHub, LinkedIn, X links, skills, and 1–4 projects *(Email `hello@sameersoni.cv` + `/contact` form are live)* *(You share → Agent updates & pushes)*
 - [ ] **Add `Person` JSON-LD schema** on `index.html` using real links (`sameAs`) *(Agent, right after placeholders)*
 - [ ] **Submit sitemap & request indexing** in Google Search Console for `/`, `/about`, `/projects`, `/contact` *(You — confirm if all 4 submitted)*
 - [ ] **Link `https://sameersoni.cv`** from GitHub, LinkedIn, and X profiles *(You)*
