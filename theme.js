@@ -45,6 +45,13 @@
       });
     }
 
+    window.addEventListener("pageshow", (event) => {
+      applyTheme(getSaved());
+      if (event.persisted && document.activeElement && document.activeElement.classList.contains("nav-link")) {
+        document.activeElement.blur();
+      }
+    });
+
     window.addEventListener("storage", (event) => {
       if (event.key === STORAGE_KEY) {
         applyTheme(event.newValue === "light" || event.newValue === "dark" ? event.newValue : null);
