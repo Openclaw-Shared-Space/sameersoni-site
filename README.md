@@ -27,8 +27,10 @@ Personal website and portfolio of **Sameer Soni**, hosted on Vercel at **[https:
 ├── .vercelignore       # Excludes *.md and docs/ from public production deploy
 ├── AGENTS.md           # Guidelines & invariants for coding agents
 └── docs/
-    ├── backlog.md      # Active task tracker
-    └── master-plan.md  # SEO strategy, stack trade-offs & roadmap
+    ├── backlog.md          # Active task tracker
+    ├── master-plan.md      # SEO strategy, stack trade-offs & roadmap
+    ├── email-reply-setup.md# Gmail boxed reply template setup
+    └── reply-template.html # Branded HTML email reply template
 ```
 
 ## Features

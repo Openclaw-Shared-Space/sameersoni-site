@@ -16,8 +16,10 @@ Instructions and invariants for coding agents working in this repository.
 ├── AGENTS.md              # This file (excluded from deploy via .vercelignore)
 ├── README.md              # Public repo overview (excluded from deploy via .vercelignore)
 ├── docs/
-│   ├── backlog.md         # Living task tracker — add new items, REMOVE completed ones
-│   └── master-plan.md     # SEO strategy, stack trade-offs, Do's/Don'ts & roadmap
+│   ├── backlog.md             # Living task tracker — add new items, REMOVE completed ones
+│   ├── master-plan.md         # SEO strategy, stack trade-offs, Do's/Don'ts & roadmap
+│   ├── email-reply-setup.md   # Gmail boxed reply template setup & notes
+│   └── reply-template.html    # Branded HTML email reply template (internal reference)
 ├── .vercelignore          # Prevents *.md and docs/ from deploying publicly
 ├── index.html             # Home (/)
 ├── about.html             # About (/about)
