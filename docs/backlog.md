@@ -5,7 +5,7 @@
 
 ## Next Up (Queued)
 
-- [ ] **Replace remaining placeholder content** — X link, skills, and 1–4 projects *(Email `hello@sameersoni.cv`, LinkedIn, GitHub, & `/contact` form are live)* *(You share → Agent updates & pushes)*
+- [ ] **Add X (Twitter) link & real projects** as new builds/subdomains launch *(Email `hello@sameersoni.cv`, LinkedIn, GitHub, & `/contact` form are live; visitor-ready copy is live)* *(You share → Agent updates & pushes)*
 - [ ] **Expand `Person` JSON-LD `sameAs`** on `index.html` once X URL is added *(Agent)*
 - [ ] **Submit sitemap & request indexing** in Google Search Console for `/`, `/about`, `/projects`, `/contact` *(You — confirm if all 4 submitted)*
 - [ ] **Link `https://sameersoni.cv`** from GitHub, LinkedIn, and X profiles *(You)*

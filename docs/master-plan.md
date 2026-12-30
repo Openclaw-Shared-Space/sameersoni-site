@@ -16,7 +16,7 @@
 | **Security Headers** | Done | HSTS (`max-age=63072000`), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, strict CSP (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). |
 | **Accessibility** | Done | Semantic landmarks, skip link, single `<h1>` per page, `:focus-visible`, `prefers-reduced-motion`, WCAG **AA/AAA** contrast in light & dark modes (light muted `#63636c` = `5.70:1` on `#fafafa`). |
 | **Search Console** | In Progress | Domain verified via `ola.cv` DNS TXT; URL confirmed crawlable. Indexing typically takes days to ~2 weeks. |
-| **Real Content** | **In Progress** | Email (`hello@sameersoni.cv`), LinkedIn, GitHub, `/contact` form, and `WebSite` + `Person` JSON-LD are live; placeholders remain for X, Projects, Skills, and Writing. |
+| **Public Copy & Content** | Done | Visitor-ready copy across all pages (zero placeholder/template text); Email (`hello@sameersoni.cv`), LinkedIn, GitHub, `/contact` form, and `WebSite` + `Person` JSON-LD are live. |
 
 ---
 
@@ -58,7 +58,7 @@ Zero npm packages or build dependencies — only 6 free external services power 
 ### What Actually Makes You Rank #1 (Off-Page & Content)
 Technical SEO only *opens the door*. Rankings come from **relevance, entity clarity, and links**:
 
-1. **Replace placeholders with real identity & work** — Email is now live (`hello@sameersoni.cv`), while placeholders remain for social profiles, `Project One`, and `Article Placeholder`. Real copy gives Google actual keywords and topics to associate with you.
+1. **Keep identity & work current** — Email (`hello@sameersoni.cv`), LinkedIn, GitHub, and visitor-ready copy are live. Add new shipped projects, subdomain apps, and X link as they launch.
 2. **Build consistent entity signals (`sameAs` loop)** — Put `https://sameersoni.cv` in your bio/website field on GitHub, LinkedIn, X/Twitter, and any developer profiles you use, and link back to those exact profiles from `/contact`.
 3. **Add `Person` JSON-LD structured data** — Add `<script type="application/ld+json">` on `index.html` linking `name: "Sameer Soni"`, `alternateName: "Sameersoni"`, `url: "https://sameersoni.cv"`, and `sameAs: [...]`. Static JSON data is not executable JS, so our strict CSP still blocks all scripts.
 4. **Publish original, specific content** — Short, honest posts about real problems you solved, tools you built, or lessons learned outperform generic "Intro to X" posts.
