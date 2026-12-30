@@ -34,7 +34,7 @@ Personal website and portfolio of **Sameer Soni**, hosted on Vercel at **[https:
 - CSS-only theme toggle (follows system preference by default, inverts via `:root:has(#theme-toggle:checked)`).
 - Clean URLs (`/about`, `/projects`, `/contact`), custom `404.html`, SVG favicon, and `1200×630` Open Graph card.
 - Strict security headers including `Content-Security-Policy` (`default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; ...`).
-- Zero-JS contact form backed by `api/contact.js` + **Resend** (requires `RESEND_API_KEY` env var in Vercel Project Settings).
+- Zero-JS contact form backed by `api/contact.js` + **Resend** (requires `RESEND_API_KEY` env var in Vercel Project Settings), protected by honeypot, validation, origin check, and a **Vercel Firewall rate-limit rule**.
 - Docs-only commits (`*.md`, `docs/`, `.vercelignore`) automatically skip Vercel builds via `ignoreCommand`.
 
 ## Local Preview
