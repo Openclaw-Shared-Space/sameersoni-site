@@ -10,8 +10,8 @@
 | :--- | :--- | :--- |
 | **Live Domain** | Done | `https://sameersoni.cv` is primary (`200 OK`); `www.sameersoni.cv` redirects `308` → apex. |
 | **Hosting & Repo** | Done | Public GitHub repo (`Openclaw-Shared-Space/sameersoni-site`), auto-deployed to Vercel. Internal `*.md` and `docs/` excluded from production via `.vercelignore`; docs-only pushes skip deploys via `ignoreCommand` in `vercel.json`. |
-| **Tech Stack** | Done | Pure HTML5 + single shared CSS3 (`style.css`) + tiny `contact.js` (only on `/contact`, inline status & `403`/`429` handling) + `api/contact.js` serverless function (Resend API). Zero frameworks, zero npm build tools. |
-| **Deployed Files (14)** | Done | `index.html`, `about.html`, `projects.html`, `contact.html`, `contact.js`, `thanks.html`, `404.html`, `api/contact.js`, `style.css`, `vercel.json`, `favicon.svg`, `og-image.png`, `robots.txt`, `sitemap.xml`. |
+| **Tech Stack** | Done | Pure HTML5 + single shared CSS3 (`style.css`) + `theme.js` (theme persistence) + `contact.js` (on `/contact`) + `api/contact.js` serverless function (Resend API). Zero frameworks, zero npm build tools. |
+| **Deployed Files (15)** | Done | `index.html`, `about.html`, `projects.html`, `contact.html`, `contact.js`, `thanks.html`, `404.html`, `api/contact.js`, `style.css`, `theme.js`, `vercel.json`, `favicon.svg`, `og-image.png`, `robots.txt`, `sitemap.xml`. |
 | **Speed & Weight** | Done | Homepage initial load ≈ **7.9 KB gzipped** (`/` `2.6 KB`, `style.css` `4.7 KB`, `favicon.svg` `0.5 KB`). `og-image.png` is `55.8 KB` (social crawlers only). |
 | **Security Headers** | Done | HSTS (`max-age=63072000`), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, strict CSP (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). |
 | **Accessibility** | Done | Semantic landmarks, skip link, single `<h1>` per page, `:focus-visible`, `prefers-reduced-motion`, WCAG **AA/AAA** contrast in light & dark modes (light muted `#63636c` = `5.70:1` on `#fafafa`). |
@@ -105,7 +105,7 @@ Technical SEO only *opens the door*. Rankings come from **relevance, entity clar
 1. **Duplicate `.vercel.app` URL (`sameersoni-site.vercel.app`)** — Canonical tags point to `sameersoni.cv`; optionally add `X-Robots-Tag: noindex` for `*.vercel.app` later.
 2. **Email (`hello@sameersoni.cv`) & Contact Form** — Live end-to-end inside Gmail using **ImprovMX** (inbound forwarding on root MX + SPF) and **Resend** (outbound Gmail SMTP + `POST /api/contact` serverless form handler on `send.sameersoni.cv` + DKIM). Protected by honeypot, validation, origin check, and **Vercel Firewall rate-limit rule** (`403` Deny on `/api/contact`). Optional: add a `_dmarc` TXT record for stronger deliverability.
 3. **DNS & domain renewal (`ola.cv`)** — Turn on auto-renew and registrar lock; **keep the Google verification TXT record permanently** (leftover `zoho-verification` TXT can be removed anytime).
-4. **Theme toggle persistence** — CSS-only toggle resets on navigation/reload (intentional zero-JS trade-off).
+4. **Theme toggle persistence** — Done via `theme.js` (`localStorage` + cross-tab `storage` sync, with CSS-only `:has()` fallback).
 5. **Minor assets** — `apple-touch-icon.png` (`180×180`).
 6. **Privacy-friendly analytics** — Optional later (Vercel Web Analytics / Plausible / Umami); remember CSP.
 7. **Bing Webmaster Tools** — Import directly from Google Search Console in 60 seconds.

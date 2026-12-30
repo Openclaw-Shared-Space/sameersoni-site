@@ -26,5 +26,4 @@
 - [ ] **Launch `/blog` section** (or RSS feed `/feed.xml`) with first real write-ups
 - [ ] **Harden `sameersoni-site.vercel.app`** (`X-Robots-Tag: noindex` or redirect to `sameersoni.cv` if desired)
 - [ ] **Add privacy-friendly analytics** (Vercel Web Analytics / Plausible / Umami — remember to update CSP)
-- [ ] **Persist theme toggle across page loads** (only if switching away from strict zero-JS)
 - [ ] **Add dedicated project case study pages** (`/projects/<slug>`)

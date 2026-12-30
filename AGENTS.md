@@ -8,7 +8,7 @@ Instructions and invariants for coding agents working in this repository.
 - **Owner:** Sameer Soni
 - **Canonical domain:** `https://sameersoni.cv` (`www.sameersoni.cv` 308-redirects to apex in Vercel)
 - **Repository:** Public GitHub repo (`Openclaw-Shared-Space/sameersoni-site`), auto-deployed to Vercel. Never commit secrets, personal emails, or private notes — `*.md` and `docs/` are excluded from production via `.vercelignore`, not hidden from GitHub.
-- **Current stack:** Pure semantic HTML5 + single shared CSS3 (`style.css`) + one tiny progressive-enhancement script (`contact.js`, loaded *only* on `/contact`) + one zero-dependency Vercel Serverless Function (`api/contact.js` → Resend API). **Zero frameworks, zero npm build tools.**
+- **Current stack:** Pure semantic HTML5 + single shared CSS3 (`style.css`) + two tiny progressive-enhancement scripts (`theme.js` for persistent cross-tab theme state; `contact.js` *only* on `/contact`) + one zero-dependency Vercel Serverless Function (`api/contact.js` → Resend API). **Zero frameworks, zero npm build tools.**
 
 ## Repository Structure
 
@@ -29,6 +29,7 @@ Instructions and invariants for coding agents working in this repository.
 ├── api/
 │   └── contact.js         # Serverless POST /api/contact → Resend (env: RESEND_API_KEY)
 ├── style.css              # Single shared stylesheet & design system
+├── theme.js               # Flicker-free theme persistence across pages & tabs (CSS fallback without JS)
 ├── favicon.svg            # Adaptive light/dark SVG monogram favicon
 ├── og-image.png           # 1200x630 Open Graph preview image
 ├── robots.txt             # Allows crawling, points to sitemap.xml
@@ -39,7 +40,7 @@ Instructions and invariants for coding agents working in this repository.
 ## Non-Negotiable Invariants
 
 1. **No inline styles & no duplicated CSS:** Every style lives in `style.css`. Never add `style="..."` or `<style>` tags.
-2. **No additional client-side JavaScript unless explicitly approved:** Only `contact.js` is approved (for inline `/contact` form feedback and catching Vercel Firewall `403`/`429` responses cleanly). Keep strict CSP working (`default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; form-action 'self'; ...`). Server-side `api/contact.js` uses built-in Node `fetch()` with `RESEND_API_KEY` from Vercel env vars (never commit keys!). Note: `<script type="application/ld+json">` is static data and safe under this CSP.
+2. **No additional client-side JavaScript unless explicitly approved:** Only `theme.js` (theme persistence) and `contact.js` (inline `/contact` form feedback & `403`/`429` handling) are approved. Keep strict CSP working (`default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; form-action 'self'; ...`). Server-side `api/contact.js` uses built-in Node `fetch()` with `RESEND_API_KEY` from Vercel env vars (never commit keys!). Note: `<script type="application/ld+json">` is static data and safe under this CSP.
 3. **Clean absolute internal URLs:**
    - Home links strictly to `/` (never `/index.html`).
    - Internal pages link to `/about`, `/projects`, `/contact` (no `.html` extension; `vercel.json` has `cleanUrls: true`).
@@ -58,9 +59,9 @@ Instructions and invariants for coding agents working in this repository.
 ## Design System Notes (`style.css`)
 
 - CSS custom properties define light (default) and dark (`prefers-color-scheme: dark`) palettes.
-- Manual CSS-only theme toggle uses `:root:has(#theme-toggle:checked)` to invert the system preference (gracefully hidden via `@supports not selector(:has(*))`). Does not persist across reloads without JS.
+- Manual theme toggle sets `data-theme="light" | "dark"` via `theme.js` (`localStorage` + `storage` event sync across tabs), with CSS-only `:root:not([data-theme]):has(#theme-toggle:checked)` fallback when JS is disabled.
 - Mobile-first breakpoints: `40rem` (640px) and `64rem` (1024px).
-- Never duplicate tokens inconsistently — light-mode overrides appear both in `:root` and inside `@media (prefers-color-scheme: dark) { :root:has(#theme-toggle:checked) { ... } }`.
+- Never duplicate tokens inconsistently — light-mode overrides appear in `:root`, `:root[data-theme="light"]`, and `@media (prefers-color-scheme: dark) { :root:not([data-theme]):has(#theme-toggle:checked) { ... } }`.
 
 ## Local Preview & Verification
 

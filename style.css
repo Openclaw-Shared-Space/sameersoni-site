@@ -138,8 +138,9 @@
   }
 }
 
-/* Manual CSS-only theme toggle overrides (inverts system preference) */
-:root:has(#theme-toggle:checked) {
+/* Manual theme overrides (JS data-theme or CSS-only :has() fallback) */
+:root[data-theme="dark"],
+:root:not([data-theme]):has(#theme-toggle:checked) {
   color-scheme: dark;
 
   --color-bg: #0a0a0b;
@@ -174,8 +175,43 @@
   --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #fafafa;
+  --color-bg-glow: rgba(24, 24, 27, 0.045);
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f4f5;
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+
+  --color-text: #18181b;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #63636c;
+
+  --color-accent: #18181b;
+  --color-accent-hover: #27272a;
+  --color-accent-contrast: #fafafa;
+
+  --color-badge-bg: #f4f4f5;
+  --color-badge-text: #3f3f46;
+
+  --color-status-active-bg: #ecfdf5;
+  --color-status-active-text: #065f46;
+  --color-status-active-border: #a7f3d0;
+
+  --color-status-error-bg: #fef2f2;
+  --color-status-error-text: #991b1b;
+  --color-status-error-border: #fecaca;
+
+  --color-focus: #2563eb;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root:has(#theme-toggle:checked) {
+  :root:not([data-theme]):has(#theme-toggle:checked) {
     color-scheme: light;
 
     --color-bg: #fafafa;
@@ -601,28 +637,38 @@ a {
   }
 }
 
-:root:has(#theme-toggle:checked) .theme-toggle .icon-sun {
+:root[data-theme="dark"] .theme-toggle .icon-sun,
+:root:not([data-theme]):has(#theme-toggle:checked) .theme-toggle .icon-sun {
   display: block;
 }
 
-:root:has(#theme-toggle:checked) .theme-toggle .icon-moon {
+:root[data-theme="dark"] .theme-toggle .icon-moon,
+:root:not([data-theme]):has(#theme-toggle:checked) .theme-toggle .icon-moon {
   display: none;
 }
 
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root:has(#theme-toggle:checked) .theme-toggle .icon-sun {
+  :root:not([data-theme]):has(#theme-toggle:checked) .theme-toggle .icon-sun {
     display: none;
   }
 
-  :root:has(#theme-toggle:checked) .theme-toggle .icon-moon {
+  :root:not([data-theme]):has(#theme-toggle:checked) .theme-toggle .icon-moon {
     display: block;
   }
 }
 
-/* Hide toggle gracefully in browsers without :has() support */
+/* Hide toggle gracefully in browsers without :has() and without JS */
 @supports not selector(:has(*)) {
-  .theme-toggle,
-  .theme-toggle-input {
+  :root:not([data-theme]) .theme-toggle,
+  :root:not([data-theme]) .theme-toggle-input {
     display: none;
   }
 }
