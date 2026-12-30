@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
     .bg { fill: #18181b; }
+    .rim { stroke: rgba(255, 255, 255, 0.24); }
     .fg { fill: #fafafa; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #f4f4f5; }
+      .rim { stroke: rgba(255, 255, 255, 0.7); }
       .fg { fill: #09090b; }
     }
   </style>
-  <rect class="bg" width="32" height="32" rx="7" />
+  <rect class="bg" width="32" height="32" rx="8" />
+  <rect class="rim" x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" fill="none" stroke-width="1" />
   <text
     class="fg"
     x="50%"

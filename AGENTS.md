@@ -20,7 +20,8 @@ Instructions and invariants for coding agents working in this repository.
 │   ├── master-plan.md         # SEO strategy, stack trade-offs, Do's/Don'ts & roadmap
 │   ├── email-reply-setup.md   # Gmail boxed reply template setup & notes
 │   └── reply-template.html    # Branded HTML email reply template (internal reference)
-├── .vercelignore          # Prevents *.md and docs/ from deploying publicly
+├── .vercelignore          # Prevents *.md, docs/, and serve.py from deploying publicly
+├── serve.py               # Local preview server with clean URLs & 404.html (excluded via .vercelignore)
 ├── index.html             # Home (/)
 ├── about.html             # About (/about)
 ├── projects.html          # Projects (/projects)
@@ -55,7 +56,7 @@ Instructions and invariants for coding agents working in this repository.
    - Unique `<title>` and `<meta name="description">`, `<link rel="canonical" href="https://sameersoni.cv/...">`.
    - Open Graph + Twitter `summary_large_image` tags pointing to `https://sameersoni.cv/og-image.png` (`1200×630`).
    - Single `<h1>` per page, semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), skip link, `:focus-visible`, `prefers-reduced-motion` respected, WCAG AA+ contrast in both light and dark modes.
-6. **Never expose internal docs publicly:** Keep `*.md` and `docs/` in `.vercelignore`. Verify any newly added internal directory is also ignored.
+6. **Never expose internal docs publicly:** Keep `*.md`, `docs/`, and `serve.py` in `.vercelignore`. Verify any newly added internal directory or dev script is also ignored.
 7. **Keep `docs/backlog.md` current:** Add newly discovered tasks; **delete** completed items once verified live.
 8. **Keep all `.md` docs always in sync with the repo:** Agents are explicitly expected and required to update `AGENTS.md`, `README.md`, `docs/master-plan.md`, and `docs/backlog.md` in the **same commit** whenever the repo structure, tech stack, scripts/build tooling, `vercel.json` / `.vercelignore` rules, SEO setup, or invariants change. Never leave stale documentation behind. *(Note: `vercel.json` sets `ignoreCommand` so commits touching only `*.md`, `docs/`, or `.vercelignore` skip Vercel deploys automatically.)*
 9. **Visitor-ready public copy only:** Never expose internal developer instructions or template scaffolding (`"Placeholder"`, `"Replace with..."`, `"Add more"`, `"Reserve this slot"`, `"Article Placeholder"`, `"@your-handle"`) in public HTML. Use real content, or clean visitor-facing `"In Progress"` / `"Upcoming"` / `"Planned"` framing when a section is still growing.
@@ -70,7 +71,7 @@ Instructions and invariants for coding agents working in this repository.
 ## Local Preview & Verification
 
 ```bash
-python3 -m http.server 8000
+python3 serve.py
 ```
 
 Before pushing changes:

@@ -1,3 +1,4 @@
-# Exclude internal documentation and agent guides from public Vercel deployments
+# Exclude internal documentation, agent guides, and local dev scripts from public Vercel deployments
 *.md
 docs/
+serve.py

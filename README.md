@@ -24,7 +24,8 @@ Personal website and portfolio of **Sameer Soni**, hosted on Vercel at **[https:
 ├── robots.txt          # Crawler rules & sitemap pointer
 ├── sitemap.xml         # Canonical URL sitemap
 ├── vercel.json         # Clean URLs, ignoreCommand, security headers (CSP), caching
-├── .vercelignore       # Excludes *.md and docs/ from public production deploy
+├── .vercelignore       # Excludes *.md, docs/, and serve.py from public production deploy
+├── serve.py            # Local preview server with clean URLs & 404.html (excluded via .vercelignore)
 ├── AGENTS.md           # Guidelines & invariants for coding agents
 └── docs/
     ├── backlog.md          # Active task tracker
@@ -45,7 +46,7 @@ Personal website and portfolio of **Sameer Soni**, hosted on Vercel at **[https:
 ## Local Preview
 
 ```bash
-python3 -m http.server 8000
+python3 serve.py
 ```
 
 Open `http://localhost:8000`.
