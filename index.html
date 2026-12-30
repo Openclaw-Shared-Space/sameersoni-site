@@ -31,15 +31,28 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sameer Soni",
-    "alternateName": "Sameersoni",
-    "url": "https://sameersoni.cv",
-    "email": "mailto:hello@sameersoni.cv",
-    "jobTitle": "Software Developer",
-    "sameAs": [
-      "https://www.linkedin.com/in/sameer13899",
-      "https://github.com/sameersoni-site"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sameersoni.cv/#website",
+        "url": "https://sameersoni.cv/",
+        "name": "Sameersoni",
+        "alternateName": "Sameer Soni",
+        "publisher": { "@id": "https://sameersoni.cv/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sameersoni.cv/#person",
+        "name": "Sameer Soni",
+        "alternateName": "Sameersoni",
+        "url": "https://sameersoni.cv",
+        "email": "mailto:hello@sameersoni.cv",
+        "jobTitle": "Software Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/sameer13899",
+          "https://github.com/sameersoni-site"
+        ]
+      }
     ]
   }
   </script>

@@ -102,7 +102,7 @@ Technical SEO only *opens the door*. Rankings come from **relevance, entity clar
 
 ## 6. Things You May Have Missed
 
-1. **Duplicate `.vercel.app` URL (`sameersoni-site.vercel.app`)** — Canonical tags point to `sameersoni.cv`; optionally add `X-Robots-Tag: noindex` for `*.vercel.app` later.
+1. **Duplicate `.vercel.app` URL (`sameersoni-site.vercel.app`)** — `308`-redirects to `https://sameersoni.cv` in `vercel.json`, and preview `*.vercel.app` hosts receive `X-Robots-Tag: noindex`.
 2. **Email (`hello@sameersoni.cv`) & Contact Form** — Live end-to-end inside Gmail using **ImprovMX** (inbound forwarding on root MX + SPF) and **Resend** (outbound Gmail SMTP + `POST /api/contact` serverless form handler on `send.sameersoni.cv` + DKIM). Protected by honeypot, validation, origin check, and **Vercel Firewall rate-limit rule** (`403` Deny on `/api/contact`). Optional: add a `_dmarc` TXT record for stronger deliverability.
 3. **DNS & domain renewal (`ola.cv`)** — Turn on auto-renew and registrar lock; **keep the Google verification TXT record permanently** (leftover `zoho-verification` TXT can be removed anytime).
 4. **Theme toggle persistence** — Done via `theme.js` (`localStorage` + cross-tab `storage` sync, with CSS-only `:has()` fallback).

@@ -24,7 +24,6 @@
 
 - [ ] **Decide stack direction** — stay on plain HTML/CSS vs. migrate to **Astro** or **Next.js (App Router)** *(preserving all SEO signals)*
 - [ ] **Launch `/blog` section** (or RSS feed `/feed.xml`) with first real write-ups
-- [ ] **Harden `sameersoni-site.vercel.app`** (`X-Robots-Tag: noindex` or redirect to `sameersoni.cv` if desired)
 - [ ] **Add privacy-friendly analytics** (Vercel Web Analytics / Plausible / Umami — remember to update CSP)
 - [ ] **Add Cloudflare Turnstile (or global rate limiting)** on `/contact` *only if* rotating-IP bot spam ever appears *(remember to update CSP)*
 - [ ] **Add dedicated project case study pages** (`/projects/<slug>`)
