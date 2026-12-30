@@ -79,7 +79,7 @@
           heading || "Too many messages right now.",
           heading && errorText
             ? errorText
-            : "Please wait a few minutes and try again, or email hello@sameersoni.cv directly."
+            : "Please wait a few minutes before trying again, or email hello@sameersoni.cv."
         );
         return;
       }
