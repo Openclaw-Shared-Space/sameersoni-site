@@ -65,7 +65,7 @@
         showStatus(
           "success",
           "Message sent.",
-          readString(data.message) || "Your message has been delivered to hello@sameersoni.cv."
+          readString(data.message) || "Thanks for reaching out — I'll get back to you soon."
         );
         return;
       }

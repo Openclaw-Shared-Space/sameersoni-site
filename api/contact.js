@@ -103,7 +103,7 @@ function sendSuccess(req, res) {
   if (wantsJson(req)) {
     return sendJson(res, 200, {
       ok: true,
-      message: "Your message has been delivered to hello@sameersoni.cv. I'll reply as soon as I can.",
+      message: "Thanks for reaching out — I'll get back to you soon.",
     });
   }
   return redirect(res, "/thanks");
