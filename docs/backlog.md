@@ -5,15 +5,15 @@
 
 ## Next Up (Queued)
 
-- [ ] **Decide email address** — custom alias (e.g., `hello@sameersoni.cv` via forwarding) vs. another address *(You)*
-- [ ] **Replace placeholder content** — real Email, GitHub, LinkedIn, X links, skills, and 1–4 projects *(You share → Agent updates & pushes)*
+- [ ] **Replace remaining placeholder content** — GitHub, LinkedIn, X links, skills, and 1–4 projects *(Email `hello@sameersoni.cv` is live)* *(You share → Agent updates & pushes)*
 - [ ] **Add `Person` JSON-LD schema** on `index.html` using real links (`sameAs`) *(Agent, right after placeholders)*
 - [ ] **Submit sitemap & request indexing** in Google Search Console for `/`, `/about`, `/projects`, `/contact` *(You — confirm if all 4 submitted)*
 - [ ] **Link `https://sameersoni.cv`** from GitHub, LinkedIn, and X profiles *(You)*
 
 ## Short-Term Polish
 
-- [ ] **Enable domain auto-renew & registrar lock** on `ola.cv` *(keep the Google verification TXT record!)* *(You)*
+- [ ] **Add DMARC TXT record** (`_dmarc` → `v=DMARC1; p=none;`) on `ola.cv` for stronger email deliverability *(You)*
+- [ ] **Enable domain auto-renew & registrar lock** on `ola.cv` *(keep the Google & Zoho verification TXT records!)* *(You)*
 - [ ] **Import site into Bing Webmaster Tools** from Google Search Console *(You)*
 - [ ] **Add `apple-touch-icon.png` (180×180)** for iOS home-screen bookmarks *(Agent)*
 - [ ] **Bump footer copyright year** `© 2026` → `© 2027` after New Year's *(Agent)*

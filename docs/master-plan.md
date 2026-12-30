@@ -16,7 +16,7 @@
 | **Security Headers** | Done | HSTS (`max-age=63072000`), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, strict CSP (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). |
 | **Accessibility** | Done | Semantic landmarks, skip link, single `<h1>` per page, `:focus-visible`, `prefers-reduced-motion`, WCAG **AA/AAA** contrast in light & dark modes (light muted `#63636c` = `5.70:1` on `#fafafa`). |
 | **Search Console** | In Progress | Domain verified via `ola.cv` DNS TXT; URL confirmed crawlable. Indexing typically takes days to ~2 weeks. |
-| **Real Content** | **Pending** | Placeholders remain for Contact, Projects, Skills, and Writing. **This is now the #1 bottleneck.** |
+| **Real Content** | **In Progress** | Email (`hello@sameersoni.cv`) is live; placeholders remain for social links, Projects, Skills, and Writing. |
 
 ---
 
@@ -103,8 +103,8 @@ Technical SEO only *opens the door*. Rankings come from **relevance, entity clar
 ## 6. Things You May Have Missed
 
 1. **Duplicate `.vercel.app` URL (`sameersoni-site.vercel.app`)** — Canonical tags point to `sameersoni.cv`; optionally add `X-Robots-Tag: noindex` for `*.vercel.app` later.
-2. **Email forwarding (`hello@sameersoni.cv`)** — Set up via Cloudflare Email Routing / ImprovMX / registrar before publishing.
-3. **DNS & domain renewal (`ola.cv`)** — Turn on auto-renew and registrar lock; **keep the Google verification TXT record permanently**.
+2. **Email (`hello@sameersoni.cv`)** — Live via Zoho Mail Free (MX + SPF + verification TXT active). Optional: add a `_dmarc` TXT record for stronger deliverability.
+3. **DNS & domain renewal (`ola.cv`)** — Turn on auto-renew and registrar lock; **keep the Google and Zoho verification TXT records permanently**.
 4. **Theme toggle persistence** — CSS-only toggle resets on navigation/reload (intentional zero-JS trade-off).
 5. **Minor assets** — `apple-touch-icon.png` (`180×180`).
 6. **Privacy-friendly analytics** — Optional later (Vercel Web Analytics / Plausible / Umami); remember CSP.
