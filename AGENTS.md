@@ -7,7 +7,7 @@ Instructions and invariants for coding agents working in this repository.
 - **Brand:** Sameersoni
 - **Owner:** Sameer Soni
 - **Canonical domain:** `https://sameersoni.cv` (`www.sameersoni.cv` 308-redirects to apex in Vercel)
-- **Repository:** Private GitHub repo (`Openclaw-Shared-Space/sameersoni-site`), auto-deployed to Vercel
+- **Repository:** Public GitHub repo (`Openclaw-Shared-Space/sameersoni-site`), auto-deployed to Vercel. Never commit secrets, personal emails, or private notes — `*.md` and `docs/` are excluded from production via `.vercelignore`, not hidden from GitHub.
 - **Current stack:** Pure semantic HTML5 + single shared CSS3 (`style.css`). **Zero JavaScript, zero frameworks, zero build tools.**
 
 ## Repository Structure
