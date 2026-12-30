@@ -63,10 +63,14 @@ Instructions and invariants for coding agents working in this repository.
 
 ## Design System Notes (`style.css`)
 
-- CSS custom properties define light (default) and dark (`prefers-color-scheme: dark`) palettes.
+- CSS custom properties define light (default) and dark (`prefers-color-scheme: dark`) Liquid Glass palettes (ambient mesh orbs `--mesh-orb-*`, translucent surfaces `--glass-bg*`, specular rims `--glass-specular`, and blur `--glass-blur`).
 - Manual theme toggle sets `data-theme="light" | "dark"` via `theme.js` (`localStorage` + `storage` event sync across tabs), with CSS-only `:root:not([data-theme]):has(#theme-toggle:checked)` fallback when JS is disabled.
 - Mobile-first breakpoints: `40rem` (640px) and `64rem` (1024px).
-- Never duplicate tokens inconsistently — light-mode overrides appear in `:root`, `:root[data-theme="light"]`, and `@media (prefers-color-scheme: dark) { :root:not([data-theme]):has(#theme-toggle:checked) { ... } }`.
+- **Theme token parity:** Never duplicate tokens inconsistently — light-mode overrides (`--color-*`, `--glass-*`, `--mesh-orb-*`, `--shadow-*`) must match across `:root`, `:root[data-theme="light"]`, and `@media (prefers-color-scheme: dark) { :root:not([data-theme]):has(#theme-toggle:checked) { ... } }`; dark-mode overrides must match across `@media (prefers-color-scheme: dark) { :root }` and `:root[data-theme="dark"], :root:not([data-theme]):has(#theme-toggle:checked)`.
+- **Clickables & tap highlights:** Keep `-webkit-tap-highlight-color: transparent` across all interactive elements (`a, button, label, input, textarea, [role="button"]`), never override `border-radius` in global `:focus-visible` (preserve each control's pill/orb radius), and pair `:hover` with `:active` for touch devices.
+- **View Transitions (`@view-transition { navigation: auto; }`):** Keep `.site-nav` in its own `view-transition-name: site-nav` group layered above `nav-active-pill` (`site-header: 1`, `nav-active-pill: 2`, `site-nav: 3`) so the translucent pill glides behind crisp nav text, keep active/inactive `.nav-link` `font-weight` identical to avoid width shift, and disable view transitions under `prefers-reduced-motion: reduce`.
+- **Dividers:** Keep `.entry-item:last-child { border-bottom: none; }` so list borders don't double up with `.section + .section { border-top }`.
+- **Brand & OG assets:** Keep `og-image.png` (`1200×630`) **under 300 KB** (WhatsApp drops `og:image` previews above ~300 KB and falls back to the favicon), `apple-touch-icon.png` (`180×180`) full-bleed (no baked-in corner cutouts), and `favicon.svg` (`32×32`) high-contrast and minimal.
 
 ## Local Preview & Verification
 

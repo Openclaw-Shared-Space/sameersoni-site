@@ -124,7 +124,7 @@ Technical SEO only *opens the door*. Rankings come from **relevance, entity clar
 5. **Minor assets** — `apple-touch-icon.png` (`180×180`) is live.
 6. **Privacy-friendly analytics** — Optional later (Vercel Web Analytics / Plausible / Umami); remember CSP.
 7. **Bing Webmaster Tools** — Import directly from Google Search Console in 60 seconds.
-8. **Link preview test** — After replacing content, verify `og-image.png`, title, and description render cleanly.
+8. **Link preview & theme asset checks** — Keep `og-image.png` (`1200×630`) **under 300 KB** so WhatsApp and social scrapers don't drop the preview image (test with `?v=2` to bypass WhatsApp's URL cache), keep `apple-touch-icon.png` (`180×180`) full-bleed without corner cutouts, and verify `favicon.svg` stays high-contrast at `16×16`. When updating themes in `style.css`, follow the token-parity, pill/orb `:focus-visible` + tap-highlight, and `@view-transition` layering rules in `AGENTS.md`.
 9. **Copyright year** — Bump `© 2026` → `© 2027` after New Year's.
 
 ---
