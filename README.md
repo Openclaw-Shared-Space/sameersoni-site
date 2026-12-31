@@ -21,6 +21,8 @@ Personal website and portfolio of **Sameer Soni**, hosted on Vercel at **[https:
 ├── favicon.svg         # Adaptive SVG monogram favicon
 ├── apple-touch-icon.png# 180x180 iOS/Safari home-screen icon
 ├── og-image.png        # 1200x630 Open Graph preview image
+├── qr-code.png         # 580x580 QR code for https://sameersoni.cv (/contact)
+├── sameersoni-qr.png   # 720x920 branded downloadable QR share card
 ├── robots.txt          # Crawler rules & sitemap pointer
 ├── sitemap.xml         # Canonical URL sitemap
 ├── vercel.json         # Clean URLs, ignoreCommand, security headers (CSP), caching

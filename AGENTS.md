@@ -36,6 +36,8 @@ Instructions and invariants for coding agents working in this repository.
 ├── favicon.svg            # Adaptive light/dark SVG monogram favicon
 ├── apple-touch-icon.png   # 180x180 iOS/iPadOS Safari home-screen & bookmark icon
 ├── og-image.png           # 1200x630 Open Graph preview image
+├── qr-code.png            # 580x580 QR code for https://sameersoni.cv (/contact)
+├── sameersoni-qr.png      # 720x920 branded downloadable QR share card
 ├── robots.txt             # Allows crawling, points to sitemap.xml
 ├── sitemap.xml            # Clean canonical URLs
 └── vercel.json            # cleanUrls, ignoreCommand, security headers (incl. strict CSP), caching
