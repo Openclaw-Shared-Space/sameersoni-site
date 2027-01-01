@@ -33,7 +33,7 @@ function sendHtmlPage(res, status, heading, message) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>${escapeHtml(heading)} — Sameersoni</title>
+  <title>${escapeHtml(heading)} — Sameer Soni</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -138,7 +138,7 @@ function buildEmailHtml({ name, email, message }) {
           <tr>
             <td style="vertical-align:middle;">
               <span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:6px;background-color:#18181b;color:#fafafa;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;vertical-align:middle;">SS</span>
-              <span style="margin-left:8px;font-size:15px;font-weight:600;color:#18181b;vertical-align:middle;">Sameersoni</span>
+              <span style="margin-left:8px;font-size:15px;font-weight:600;color:#18181b;vertical-align:middle;">Sameer Soni</span>
             </td>
             <td align="right" style="vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#63636c;">
               <a href="https://sameersoni.cv" style="color:#63636c;text-decoration:none;">sameersoni.cv</a>
@@ -255,7 +255,7 @@ module.exports = async function handler(req, res) {
   }
 
   const toEmail = process.env.CONTACT_TO_EMAIL || "hello@sameersoni.cv";
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || "Sameersoni Contact <hello@sameersoni.cv>";
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || "Sameer Soni <hello@sameersoni.cv>";
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
