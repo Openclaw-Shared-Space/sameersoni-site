@@ -87,6 +87,23 @@ Before pushing changes:
 4. Confirm zero inline `style=` attributes, zero `.html` internal links, and zero unintended `<script>` tags.
 5. Remember: `git remote origin` uses SSH (`git@github.com:sameersoni-site/sameersoni-site.git`).
 
+## Repeatable Change Workflows (Agent vs. You)
+
+When making a **brand, name, or domain change**, complete every item in one pass without waiting to be reminded:
+
+- **Agent (in repo):**
+  1. **HTML (`*.html`):** Update `<title>`, `og:title`, `twitter:title`, `og:site_name`, `og:image:alt`, header brand, footer, page copy, and `index.html` JSON-LD (`WebSite` + `Person`).
+  2. **Brand & QR assets:** Update `og-image.png` (`1200×630`, `< 300 KB`), `sameersoni-qr.png` (`720×920`), `qr-code.png` (`580×580` if URL changed), `apple-touch-icon.png` (`180×180`), and `favicon.svg` (`32×32`).
+  3. **Email & serverless:** Update `api/contact.js` (`fromEmail`, `buildEmailHtml`, `sendHtmlPage`), `docs/reply-template.html`, and `docs/email-reply-setup.md`.
+  4. **SEO, config & internal files:** Check `robots.txt`, `sitemap.xml`, `vercel.json`, `style.css` header comment, `serve.py` startup log, `AGENTS.md`, `README.md`, `docs/master-plan.md`, and `docs/backlog.md`.
+- **You (external services):**
+  1. **Google Search Console:** Run **URL Inspection → Request Indexing** on `/`, `/about`, `/projects`, and `/contact` to refresh search titles/snippets.
+  2. **Social OG caches:** Run **LinkedIn Post Inspector** (`linkedin.com/post-inspector`), and test `https://sameersoni.cv/?v=...` in WhatsApp if checking before its cache expires.
+  3. **Gmail Template:** Re-save `docs/reply-template.html` into Gmail Templates (per `docs/email-reply-setup.md`) if the reply template changed.
+  4. **External profiles / DNS:** Update GitHub, LinkedIn, X, and Vercel/Resend/ImprovMX if the domain or email address changed.
+
+When making a **theme or visual redesign**, the Agent updates `style.css` (all 5 theme blocks, clickables, View Transitions, dividers) **and** aligns `og-image.png` (`< 300 KB`), `apple-touch-icon.png`, `favicon.svg`, and `sameersoni-qr.png` in the same effort; **You** review locally via `./serve.py` and refresh OG caches after deploy.
+
 ## Future Stack Migration Note
 
 If the user decides to migrate to **Astro** or **Next.js (App Router)**, preserve all SEO signals listed in `docs/master-plan.md` §4 (exact clean URLs, server/static-rendered `<head>` metadata, `robots.txt`, `sitemap.xml`, `404`, security headers, and Core Web Vitals). Never migrate to a plain client-side-rendered (CSR) React SPA.
