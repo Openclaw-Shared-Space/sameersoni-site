@@ -10,7 +10,7 @@ Personal website and portfolio of **Sameer Soni**, hosted on Vercel at **[https:
 ├── index.html          # Home (/)
 ├── about.html          # About (/about)
 ├── projects.html       # Projects (/projects)
-├── contact.html        # Contact (/contact) — links + progressive-enhancement form
+├── contact.html        # Contact (/contact) - links + progressive-enhancement form
 ├── contact.js          # Inline submit handler (stays on /contact for 200, 403/429 & errors)
 ├── thanks.html         # No-JS form confirmation fallback (/thanks, noindex)
 ├── 404.html            # Custom 404 page

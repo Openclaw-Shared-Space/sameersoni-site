@@ -1,4 +1,4 @@
-# AGENTS.md — Sameer Soni (`sameersoni.cv`)
+# AGENTS.md - Sameer Soni (`sameersoni.cv`)
 
 Instructions and invariants for coding agents working in this repository.
 
@@ -7,7 +7,7 @@ Instructions and invariants for coding agents working in this repository.
 - **Brand:** Sameer Soni (`sameersoni.cv`)
 - **Owner:** Sameer Soni
 - **Canonical domain:** `https://sameersoni.cv` (`www.sameersoni.cv` 308-redirects to apex in Vercel)
-- **Repository:** Public GitHub repo (`sameersoni-site/sameersoni-site`), auto-deployed to Vercel. Never commit secrets, personal emails, or private notes — `*.md` and `docs/` are excluded from production via `.vercelignore`, not hidden from GitHub.
+- **Repository:** Public GitHub repo (`sameersoni-site/sameersoni-site`), auto-deployed to Vercel. Never commit secrets, personal emails, or private notes - `*.md` and `docs/` are excluded from production via `.vercelignore`, not hidden from GitHub.
 - **Current stack:** Pure semantic HTML5 + single shared CSS3 (`style.css`) + two tiny progressive-enhancement scripts (`theme.js` for persistent cross-tab theme state; `contact.js` *only* on `/contact`) + one zero-dependency Vercel Serverless Function (`api/contact.js` → Resend API). **Zero frameworks, zero npm build tools.**
 
 ## Repository Structure
@@ -16,7 +16,7 @@ Instructions and invariants for coding agents working in this repository.
 ├── AGENTS.md              # This file (excluded from deploy via .vercelignore)
 ├── README.md              # Public repo overview (excluded from deploy via .vercelignore)
 ├── docs/
-│   ├── backlog.md             # Living task tracker — add new items, REMOVE completed ones
+│   ├── backlog.md             # Living task tracker - add new items, REMOVE completed ones
 │   ├── master-plan.md         # SEO strategy, stack trade-offs, Do's/Don'ts & roadmap
 │   ├── email-reply-setup.md   # Gmail boxed reply template setup & notes
 │   └── reply-template.html    # Branded HTML email reply template (internal reference)
@@ -25,7 +25,7 @@ Instructions and invariants for coding agents working in this repository.
 ├── index.html             # Home (/)
 ├── about.html             # About (/about)
 ├── projects.html          # Projects (/projects)
-├── contact.html           # Contact (/contact) — links + progressive-enhancement POST form
+├── contact.html           # Contact (/contact) - links + progressive-enhancement POST form
 ├── contact.js             # Inline fetch handler for /contact (handles 200, 403/429, errors)
 ├── thanks.html            # No-JS form confirmation fallback (/thanks, noindex)
 ├── 404.html               # Custom 404 (noindex)
@@ -52,7 +52,7 @@ Instructions and invariants for coding agents working in this repository.
    - Internal pages link to `/about`, `/projects`, `/contact` (no `.html` extension; `vercel.json` has `cleanUrls: true`).
 4. **Identical shared chrome across every HTML page:**
    - `<header class="site-header">` (brand mark, primary nav with `aria-current="page"`, CSS-only `#theme-toggle` checkbox + label).
-   - `<footer class="site-footer">` (`© <span id="copyright-year">2027</span> Sameer Soni` — kept current automatically via `theme.js`).
+   - `<footer class="site-footer">` (`© <span id="copyright-year">2027</span> Sameer Soni` - kept current automatically via `theme.js`).
    - Common `<head>` tags: charset, viewport, light/dark `theme-color`, `favicon.svg`, `/style.css`.
 5. **SEO & Accessibility on every public page:**
    - Unique `<title>` and `<meta name="description">`, `<link rel="canonical" href="https://sameersoni.cv/...">`.
@@ -68,7 +68,7 @@ Instructions and invariants for coding agents working in this repository.
 - CSS custom properties define light (default) and dark (`prefers-color-scheme: dark`) Liquid Glass palettes (ambient mesh orbs `--mesh-orb-*`, translucent surfaces `--glass-bg*`, specular rims `--glass-specular`, and blur `--glass-blur`).
 - Manual theme toggle sets `data-theme="light" | "dark"` via `theme.js` (`localStorage` + `storage` event sync across tabs), with CSS-only `:root:not([data-theme]):has(#theme-toggle:checked)` fallback when JS is disabled.
 - Mobile-first breakpoints: `40rem` (640px) and `64rem` (1024px).
-- **Theme token parity:** Never duplicate tokens inconsistently — light-mode overrides (`--color-*`, `--glass-*`, `--mesh-orb-*`, `--shadow-*`) must match across `:root`, `:root[data-theme="light"]`, and `@media (prefers-color-scheme: dark) { :root:not([data-theme]):has(#theme-toggle:checked) { ... } }`; dark-mode overrides must match across `@media (prefers-color-scheme: dark) { :root }` and `:root[data-theme="dark"], :root:not([data-theme]):has(#theme-toggle:checked)`.
+- **Theme token parity:** Never duplicate tokens inconsistently - light-mode overrides (`--color-*`, `--glass-*`, `--mesh-orb-*`, `--shadow-*`) must match across `:root`, `:root[data-theme="light"]`, and `@media (prefers-color-scheme: dark) { :root:not([data-theme]):has(#theme-toggle:checked) { ... } }`; dark-mode overrides must match across `@media (prefers-color-scheme: dark) { :root }` and `:root[data-theme="dark"], :root:not([data-theme]):has(#theme-toggle:checked)`.
 - **Clickables & tap highlights:** Keep `-webkit-tap-highlight-color: transparent` across all interactive elements (`a, button, label, input, textarea, [role="button"]`), never override `border-radius` in global `:focus-visible` (preserve each control's pill/orb radius), and pair `:hover` with `:active` for touch devices.
 - **View Transitions (`@view-transition { navigation: auto; }`):** Keep `.site-nav` in its own `view-transition-name: site-nav` group layered above `nav-active-pill` (`site-header: 1`, `nav-active-pill: 2`, `site-nav: 3`) so the translucent pill glides behind crisp nav text, keep active/inactive `.nav-link` `font-weight` identical to avoid width shift, and disable view transitions under `prefers-reduced-motion: reduce`.
 - **Dividers:** Keep `.entry-item:last-child { border-bottom: none; }` so list borders don't double up with `.section + .section { border-top }`.

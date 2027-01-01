@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sameer Soni — Shared Stylesheet & Design System
+   Sameer Soni - Shared Stylesheet & Design System
    https://sameersoni.cv
    Pure CSS3 · Mobile-first · Zero build tools · Light/Dark theme toggle
    ========================================================================== */
@@ -11,7 +11,7 @@
 :root {
   color-scheme: light;
 
-  /* Color Palette — Light (Default) */
+  /* Color Palette - Light (Default) */
   --color-bg: #f4f4f6;
   --color-bg-glow: rgba(24, 24, 27, 0.055);
   --color-surface: rgba(255, 255, 255, 0.65);
@@ -748,7 +748,7 @@ a {
   outline-offset: 3px;
 }
 
-/* Icon visibility — matches current active theme */
+/* Icon visibility - matches current active theme */
 .theme-toggle .icon-sun {
   display: none;
 }

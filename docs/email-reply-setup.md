@@ -11,7 +11,7 @@ Android Chrome's clipboard strips `<table>`, `border`, and inline background sty
 1. In **Gmail → Settings (gear) → See all settings → Advanced → Templates**, select **Enable** and click **Save Changes**.
 2. Open [reply-template.html](reply-template.html) in a desktop browser (Chrome / Edge / Firefox).
 3. Press **Ctrl+A → Ctrl+C** (or **Cmd+A → Cmd+C** on Mac) to copy the **rendered** card.
-4. Click **Compose** in Gmail and paste (**Ctrl+V** / **Cmd+V**) — the full boxed card should appear.
+4. Click **Compose** in Gmail and paste (**Ctrl+V** / **Cmd+V**) - the full boxed card should appear.
 5. Click **⋮ (More options, bottom-right) → Templates → Save draft as template → Save as new template** (e.g., `Sameer Soni Reply`).
 6. On any future reply: click **⋮ → Templates → Sameer Soni Reply**, replace `"Write your reply here..."`, and send from `hello@sameersoni.cv`.
 

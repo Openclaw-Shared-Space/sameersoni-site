@@ -205,7 +205,7 @@ module.exports = async function handler(req, res) {
 
   const data = await readBody(req);
 
-  // Honeypot check: bots fill the hidden "website" field — silently succeed
+  // Honeypot check: bots fill the hidden "website" field - silently succeed
   if (data.website && String(data.website).trim() !== "") {
     return sendSuccess(req, res);
   }

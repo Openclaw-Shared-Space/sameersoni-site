@@ -1,4 +1,4 @@
-# Sameer Soni (`sameersoni.cv`) — Active Backlog
+# Sameer Soni (`sameersoni.cv`) - Active Backlog
 
 > Living tracker. New items are added as they come up; completed items are **removed** once verified.
 > Full strategy reference: [master-plan.md](master-plan.md)
@@ -7,7 +7,7 @@
 
 - [ ] **Add X (Twitter) link & real projects** as new builds/subdomains launch *(Email `hello@sameersoni.cv`, LinkedIn, GitHub, & `/contact` form are live; visitor-ready copy is live)* *(You share → Agent updates & pushes)*
 - [ ] **Expand `Person` JSON-LD `sameAs`** on `index.html` once X URL is added *(Agent)*
-- [ ] **Submit sitemap & request indexing** in Google Search Console for `/`, `/about`, `/projects`, `/contact` *(You — confirm if all 4 submitted)*
+- [ ] **Submit sitemap & request indexing** in Google Search Console for `/`, `/about`, `/projects`, `/contact` *(You - confirm if all 4 submitted)*
 - [ ] **Link `https://sameersoni.cv`** from GitHub, LinkedIn, and X profiles *(You)*
 
 ## Short-Term Polish
@@ -17,12 +17,12 @@
 - [ ] **Enable domain auto-renew & registrar lock** on `ola.cv` *(keep the Google verification TXT record!)* *(You)*
 - [ ] **Save boxed Gmail reply template** (`docs/reply-template.html`) from a desktop browser into Gmail Templates *(follow `docs/email-reply-setup.md`)* *(You)*
 - [ ] **Import site into Bing Webmaster Tools** from Google Search Console *(You)*
-- [ ] **Verify `site:sameersoni.cv`** appears in Google Search and check Search Console Coverage/Performance *(Check in 1–2 weeks)*
+- [ ] **Verify `site:sameersoni.cv`** appears in Google Search and check Search Console Coverage/Performance *(Check in 1-2 weeks)*
 
 ## Later / Future Expansion
 
-- [ ] **Decide stack direction** — stay on plain HTML/CSS vs. migrate to **Astro** or **Next.js (App Router)** *(preserving all SEO signals)*
+- [ ] **Decide stack direction** - stay on plain HTML/CSS vs. migrate to **Astro** or **Next.js (App Router)** *(preserving all SEO signals)*
 - [ ] **Launch `/blog` section** (or RSS feed `/feed.xml`) with first real write-ups
-- [ ] **Add privacy-friendly analytics** (Vercel Web Analytics / Plausible / Umami — remember to update CSP)
+- [ ] **Add privacy-friendly analytics** (Vercel Web Analytics / Plausible / Umami - remember to update CSP)
 - [ ] **Add Cloudflare Turnstile (or global rate limiting)** on `/contact` *only if* rotating-IP bot spam ever appears *(remember to update CSP)*
 - [ ] **Add dedicated project case study pages** (`/projects/<slug>`)
