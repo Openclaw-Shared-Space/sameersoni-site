@@ -1,4 +1,4 @@
-# Sameersoni (`sameersoni.cv`) — Active Backlog
+# Sameer Soni (`sameersoni.cv`) — Active Backlog
 
 > Living tracker. New items are added as they come up; completed items are **removed** once verified.
 > Full strategy reference: [master-plan.md](master-plan.md)

@@ -1,4 +1,4 @@
-# Sameersoni (`sameersoni.cv`)
+# Sameer Soni (`sameersoni.cv`)
 
 Personal website and portfolio of **Sameer Soni**, hosted on Vercel at **[https://sameersoni.cv](https://sameersoni.cv)**.
 

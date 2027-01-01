@@ -1,4 +1,4 @@
-# Sameersoni (`sameersoni.cv`) — Master Blueprint, SEO Strategy & Roadmap
+# Sameer Soni (`sameersoni.cv`) — Master Blueprint, SEO Strategy & Roadmap
 
 > A grounded, practical reference covering what we built, why every choice matters, what is still missing, how to rank organically, when (and how) to evolve into React/Next.js or Astro, and what to do next.
 
