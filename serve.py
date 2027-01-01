@@ -131,7 +131,7 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     server = DevServer(("", port), CleanURLHandler)
-    print(f"Serving Sameersoni at http://localhost:{port} with hot reload (Ctrl+C to stop)")
+    print(f"Serving Sameer Soni (sameersoni.cv) at http://localhost:{port} with hot reload (Ctrl+C to stop)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -1,4 +1,4 @@
-# AGENTS.md — Sameersoni (`sameersoni.cv`)
+# AGENTS.md — Sameer Soni (`sameersoni.cv`)
 
 Instructions and invariants for coding agents working in this repository.
 
