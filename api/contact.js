@@ -33,7 +33,7 @@ function sendHtmlPage(res, status, heading, message) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>${escapeHtml(heading)} — Sameer Soni</title>
+  <title>${escapeHtml(heading)} - Sameer Soni</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
