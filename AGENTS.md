@@ -52,7 +52,7 @@ Instructions and invariants for coding agents working in this repository.
    - Internal pages link to `/about`, `/projects`, `/contact` (no `.html` extension; `vercel.json` has `cleanUrls: true`).
 4. **Identical shared chrome across every HTML page:**
    - `<header class="site-header">` (brand mark, primary nav with `aria-current="page"`, CSS-only `#theme-toggle` checkbox + label).
-   - `<footer class="site-footer">` (`© 2026 Sameersoni • Designed & Built by Sameer Soni` — update year when appropriate).
+   - `<footer class="site-footer">` (`© <span id="copyright-year">2027</span> Sameersoni • Designed & Built by Sameer Soni` — kept current automatically via `theme.js`).
    - Common `<head>` tags: charset, viewport, light/dark `theme-color`, `favicon.svg`, `/style.css`.
 5. **SEO & Accessibility on every public page:**
    - Unique `<title>` and `<meta name="description">`, `<link rel="canonical" href="https://sameersoni.cv/...">`.

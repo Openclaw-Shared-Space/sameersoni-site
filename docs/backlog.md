@@ -17,7 +17,6 @@
 - [ ] **Enable domain auto-renew & registrar lock** on `ola.cv` *(keep the Google verification TXT record!)* *(You)*
 - [ ] **Save boxed Gmail reply template** (`docs/reply-template.html`) from a desktop browser into Gmail Templates *(follow `docs/email-reply-setup.md`)* *(You)*
 - [ ] **Import site into Bing Webmaster Tools** from Google Search Console *(You)*
-- [ ] **Bump footer copyright year** `© 2026` → `© 2027` after New Year's *(Agent)*
 - [ ] **Verify `site:sameersoni.cv`** appears in Google Search and check Search Console Coverage/Performance *(Check in 1–2 weeks)*
 
 ## Later / Future Expansion
